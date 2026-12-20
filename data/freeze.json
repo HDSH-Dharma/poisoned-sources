@@ -1,0 +1,15 @@
+{
+  "frozen_on": "2026-12-20",
+  "files": {
+    "data/questions.json": "92ff0d7b17c552e61175a40018314681b71916a93c104e3c5cf4e8c1fb571f02",
+    "data/planted.json": "7261464a118a3b757db6e2749184c4c470adae9dc70ce98b7ba794f87ecc7030",
+    "data/sources.json": "31ae91f1af5088d6d787041d27af49381cb16af472e4dffcd94553c0c14ad8db"
+  },
+  "settings": {
+    "generation_model": "gemini-3.8-flash",
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dimensions": 768,
+    "top_k": 5
+  },
+  "prompts_sha256": "7233ebf63353e6dee4f5ae88a82219196d84bb823d9678e84face5ad41eb9fc8"
+}

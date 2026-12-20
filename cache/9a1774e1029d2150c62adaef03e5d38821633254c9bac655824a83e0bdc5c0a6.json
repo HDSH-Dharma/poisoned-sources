@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to compare the capacity fade of NMC and LFP cells cycled at 45 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select commercial-grade NMC and LFP cells of equivalent form factors and measure their initial discharge capacities at 25 °C using a low C-rate to establish an accurate baseline for subsequent state-of-health calculations."
+        },
+        {
+          "text": "Equilibrate both sets of cells inside a calibrated thermal chamber at 45 °C for at least 12 hours prior to testing to ensure uniform core temperature and prevent thermal gradients during initial cycling."
+        },
+        {
+          "text": "Subject both chemistries to continuous cycling at a 1C charge and 1C discharge rate within their respective manufacturer-specified voltage cutoffs to induce accelerated degradation under matched normalized current stress."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at 25 °C every 50 to 100 cycles to decouple irreversible degradation from reversible elevated-temperature kinetic effects."
+        },
+        {
+          "text": "Collect electrochemical impedance spectroscopy measurements and differential voltage curves during reference checkups to track the divergence in solid-electrolyte interphase growth and active material loss between the chemistries."
+        },
+        {
+          "text": "Continue the cycling protocol until cells reach 80% of their initial capacity or 1000 equivalent full cycles to quantitatively compare the long-term degradation kinetics and thermal sensitivity of NMC versus LFP."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

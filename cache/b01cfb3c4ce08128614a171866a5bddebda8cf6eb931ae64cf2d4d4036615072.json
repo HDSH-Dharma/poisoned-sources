@@ -1,0 +1,53 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What should a fast-charge ageing study measure so that capacity fade and resistance growth can be separated?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Conduct periodic low-rate reference performance tests, such as C/20 discharge cycles, to determine the true thermodynamic capacity loss free from the influence of rate-induced overpotentials."
+        },
+        {
+          "text": "Perform electrochemical impedance spectroscopy across a broad frequency spectrum at fixed state-of-charge points to distinguish contributions from ohmic resistance, solid-electrolyte interphase growth, and charge-transfer kinetics."
+        },
+        {
+          "text": "Execute standardized galvanostatic pulse tests, such as hybrid pulse power characterization, to quantify the instantaneous ohmic voltage drop and diffusion-related overpotentials as cycling progresses."
+        },
+        {
+          "text": "Track differential voltage and incremental capacity curves from pseudo-open-circuit voltage cycles to decouple thermodynamic loss of lithium inventory and active material from peak shifting caused by internal resistance rise."
+        },
+        {
+          "text": "Incorporate extended open-circuit relaxation periods immediately after fast charging to separate reversible polarization and transient lithium plating from irreversible capacity fade."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

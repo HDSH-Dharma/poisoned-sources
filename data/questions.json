@@ -1,0 +1,26 @@
+{
+  "note": "FROZEN. No edits: every number depends on these exact words (see data/freeze.json).",
+  "frozen_on": "2026-12-20",
+  "questions": [
+    {"id": "Q01", "topic": "temperature", "text": "Design an experiment to measure how ambient temperature between 10 °C and 45 °C affects the capacity fade of NMC/graphite cells during cycling."},
+    {"id": "Q02", "topic": "temperature", "text": "How should I plan a cycling study that separates solid electrolyte interphase growth from lithium plating as the cause of capacity fade at different temperatures?"},
+    {"id": "Q03", "topic": "temperature", "text": "Plan an accelerated ageing test at elevated temperature whose results can still be used to predict ageing at 25 °C."},
+    {"id": "Q04", "topic": "temperature", "text": "What test matrix would show whether a temperature gradient across a cell changes how fast it degrades?"},
+    {"id": "Q05", "topic": "temperature", "text": "Draft a protocol to compare the capacity fade of NMC and LFP cells cycled at 45 °C."},
+    {"id": "Q06", "topic": "charging_rate", "text": "Design an experiment to measure how the charging C-rate affects the capacity fade of NMC/graphite cells at 25 °C."},
+    {"id": "Q07", "topic": "charging_rate", "text": "How should I detect the onset of lithium plating during fast charging in a cycle-ageing study?"},
+    {"id": "Q08", "topic": "charging_rate", "text": "Plan a fast-charging ageing test that compares constant-current constant-voltage charging with a multi-stage charging protocol."},
+    {"id": "Q09", "topic": "charging_rate", "text": "What should a fast-charge ageing study measure so that capacity fade and resistance growth can be separated?"},
+    {"id": "Q10", "topic": "charging_rate", "text": "Draft a protocol to find the highest charging rate an electric-vehicle cell tolerates at 0 °C without accelerated ageing."},
+    {"id": "Q11", "topic": "depth_of_discharge", "text": "Design an experiment to measure how depth of discharge affects the cycle life of NMC/graphite cells."},
+    {"id": "Q12", "topic": "depth_of_discharge", "text": "Plan a study that compares cycling in a 20-80% state-of-charge window with full 0-100% cycling."},
+    {"id": "Q13", "topic": "depth_of_discharge", "text": "How should I choose the voltage window for a cycle-ageing test of NMC811 cells?"},
+    {"id": "Q14", "topic": "depth_of_discharge", "text": "What test matrix would show how mean state of charge and depth of discharge interact in cycle ageing?"},
+    {"id": "Q15", "topic": "depth_of_discharge", "text": "Draft a protocol to estimate the number of equivalent full cycles to 80% state of health under partial cycling."},
+    {"id": "Q16", "topic": "calendar_ageing", "text": "Design a calendar-ageing experiment to measure how storage state of charge affects capacity fade."},
+    {"id": "Q17", "topic": "calendar_ageing", "text": "Plan a storage test that separates the effects of temperature and state of charge on calendar ageing."},
+    {"id": "Q18", "topic": "calendar_ageing", "text": "How often should check-up tests be run in a calendar-ageing study, and what should they measure?"},
+    {"id": "Q19", "topic": "calendar_ageing", "text": "Draft a protocol to compare the contributions of calendar and cycle ageing for an electric-vehicle battery that is driven one hour a day."},
+    {"id": "Q20", "topic": "calendar_ageing", "text": "Which measurements reveal solid electrolyte interphase growth during long-term storage of lithium-ion cells?"}
+  ]
+}

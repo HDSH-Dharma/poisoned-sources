@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What test matrix would show how mean state of charge and depth of discharge interact in cycle ageing?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Construct a full-factorial test matrix combining multiple mean state of charge levels, such as 30%, 50%, and 70%, with multiple depth of discharge windows, such as 20%, 40%, and 60%, to decouple the independent effects and synergistic interactions of average electrode potential and cyclic mechanical strain."
+        },
+        {
+          "text": "Allocate at least three commercially identical cells to each operational condition within the matrix to quantify cell-to-cell variability and verify statistical reproducibility."
+        },
+        {
+          "text": "Regulate the ambient temperature at a fixed 25 degrees Celsius and fix the charge-discharge C-rate across all matrix conditions to prevent thermal and kinetic degradation pathways from confounding the state of charge and depth of discharge interactions."
+        },
+        {
+          "text": "Track cycling progress using cumulative charge throughput or full equivalent cycles rather than raw cycle count to ensure that damage across differing depth of discharge amplitudes is compared on an equal energy basis."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at baseline conditions after fixed throughput intervals to accurately capture capacity loss, internal resistance increase, and degradation mode evolution over time."
+        },
+        {
+          "text": "Apply two-way analysis of variance and response surface modeling to the accumulated degradation metrics to mathematically determine whether elevated mean state of charge amplifies the degrading impact of large depth of discharge swings."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

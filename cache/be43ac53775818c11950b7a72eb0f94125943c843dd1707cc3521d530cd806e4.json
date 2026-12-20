@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan an accelerated ageing test at elevated temperature whose results can still be used to predict ageing at 25 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select multiple moderate elevated test temperatures such as 35 °C, 45 °C, and 55 °C strictly below electrolyte breakdown limits to accelerate kinetic degradation while preventing the onset of unnatural failure mechanisms."
+        },
+        {
+          "text": "Maintain an identical baseline control group of cells aged directly at 25 °C under the same cycling and resting protocols to provide ground-truth data for validating model projections."
+        },
+        {
+          "text": "Conduct periodic Reference Performance Tests at a normalized 25 °C for all test batches to decouple irreversible capacity loss from the immediate, reversible kinetic enhancements caused by elevated temperatures."
+        },
+        {
+          "text": "Perform differential voltage analysis and electrochemical impedance spectroscopy during each reference check-up to verify that the dominant ageing mechanisms remain unchanged across the temperature range."
+        },
+        {
+          "text": "Fit the observed degradation rates across the elevated temperatures to an Arrhenius relationship to determine the apparent activation energy of the primary degradation processes."
+        },
+        {
+          "text": "Extrapolate the parameterized Arrhenius model back to 25 °C to quantitatively predict long-term capacity fade and resistance growth under nominal operating conditions."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

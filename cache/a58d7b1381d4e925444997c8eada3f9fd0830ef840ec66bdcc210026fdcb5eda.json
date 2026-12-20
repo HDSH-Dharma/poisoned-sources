@@ -1,0 +1,53 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Which measurements reveal solid electrolyte interphase growth during long-term storage of lithium-ion cells?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Continuously record the open-circuit voltage of cells during quiescent storage to quantify the thermodynamic self-discharge rate driven by parasitic electron leakage and ongoing solid electrolyte interphase (SEI) growth."
+        },
+        {
+          "text": "Conduct periodic electrochemical impedance spectroscopy across storage intervals to track the rise in high-to-mid frequency film resistance associated with the thickening of the passivating interphase."
+        },
+        {
+          "text": "Execute low-current reference performance tests followed by differential voltage analysis at set intervals to quantify the loss of cyclable lithium inventory directly consumed by continuous SEI formation."
+        },
+        {
+          "text": "Track irreversible dimensional changes of the stored cells via high-precision mechanical dilatometry to detect macroscopic volume expansion caused by accumulating solid interphase reaction products."
+        },
+        {
+          "text": "Perform post-mortem X-ray photoelectron spectroscopy and cryo-transmission electron microscopy on harvested graphite anodes to chemically profile and physically measure the thickened SEI film."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

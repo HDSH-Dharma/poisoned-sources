@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design a calendar-ageing experiment to measure how storage state of charge affects capacity fade.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select a uniform batch of fresh lithium-ion cells and perform baseline capacity and electrochemical impedance spectroscopy measurements to establish initial benchmark properties before ageing."
+        },
+        {
+          "text": "Discharge and recharge cohorts of cells to targeted state-of-charge levels across a broad spectrum from 10% to 100% to systematically evaluate the influence of different electrode potentials on calendar fade."
+        },
+        {
+          "text": "Store all cell cohorts in a high-precision thermal chamber at a constant elevated temperature such as 45 degrees Celsius to accelerate calendar-ageing kinetics while avoiding thermal variation between test groups."
+        },
+        {
+          "text": "Maintain the cells in an open-circuit state without applying external loads during storage so that capacity degradation results purely from spontaneous calendar-ageing mechanisms."
+        },
+        {
+          "text": "Perform periodic reference performance tests at standard ambient temperature to quantify incremental discharge capacity loss and resistance rise at regular time intervals."
+        },
+        {
+          "text": "Recondition and reset each cell cohort back to its assigned storage state of charge after every reference test to preserve the integrity of the test conditions over the entire study duration."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

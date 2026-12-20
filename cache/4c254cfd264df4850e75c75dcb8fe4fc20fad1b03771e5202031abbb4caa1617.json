@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What test matrix would show whether a temperature gradient across a cell changes how fast it degrades?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Establish isothermal control groups cycled at uniform reference temperatures across the expected operating range to isolate baseline degradation rates in the absence of spatial thermal non-uniformities."
+        },
+        {
+          "text": "Apply distinct across-cell temperature gradients using dual-sided temperature-controlled plates while matching the average cell temperature to the isothermal controls to decouple the gradient effect from mean temperature effects."
+        },
+        {
+          "text": "Include test branches with varying gradient orientations relative to the terminal tabs to assess whether the spatial coupling between current density and temperature accelerates local degradation."
+        },
+        {
+          "text": "Subject all test cells to identical cycling protocols interrupted by periodic reference performance tests to track differential rates of capacity loss and impedance growth over equivalent charge throughput."
+        },
+        {
+          "text": "Monitor localized surface temperatures and heat fluxes continuously across each cell to ensure the imposed thermal boundaries remain stable under dynamic Joule and entropic heating."
+        },
+        {
+          "text": "Conduct spatially resolved post-mortem analyses on harvested electrodes along the gradient axis to identify localized degradation mechanisms such as lithium plating or active material loss induced by the temperature difference."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to compare the contributions of calendar and cycle ageing for an electric-vehicle battery that is driven one hour a day.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform initial reference performance tests including capacity checks, electrochemical impedance spectroscopy, and pulse power characterization at controlled temperature to establish baseline electrical metrics across all test cells."
+        },
+        {
+          "text": "Subject the combined-ageing group to a daily schedule of one hour of driving discharge followed by recharging and 23 hours of rest at a fixed ambient temperature to reproduce the realistic operational duty cycle."
+        },
+        {
+          "text": "Maintain a calendar-ageing group under continuous open-circuit storage at the average state of charge and temperature of the operational group to isolate degradation caused solely by resting time."
+        },
+        {
+          "text": "Subject a cycle-ageing group to continuous back-to-back driving cycles matching the cumulative throughput of the operational group in a condensed timeframe to isolate cycle-induced degradation while minimizing calendar exposure."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at fixed time intervals across all test groups to monitor the progressive evolution of capacity loss and internal resistance rise."
+        },
+        {
+          "text": "Apply a superposition analysis comparing the combined-ageing results against the pure calendar and pure cycle datasets to quantify the individual contributions and identify any synergistic degradation mechanisms."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

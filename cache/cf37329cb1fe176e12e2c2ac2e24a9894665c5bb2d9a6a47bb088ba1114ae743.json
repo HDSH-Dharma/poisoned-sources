@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to find the highest charging rate an electric-vehicle cell tolerates at 0 °C without accelerated ageing.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Conduct initial reference performance tests at 25 °C and 0 °C, measuring capacity, electrochemical impedance spectroscopy, and differential voltage curves to establish baseline cell health metrics."
+        },
+        {
+          "text": "Soak the test cells in a temperature-controlled environmental chamber at 0 °C for at least four hours prior to each test to ensure uniform internal thermal equilibrium."
+        },
+        {
+          "text": "Assign batches of identical cells to discrete, progressively increasing fast-charge C-rates while holding the discharge rate constant to isolate the impact of charging kinetics."
+        },
+        {
+          "text": "Monitor post-charge open-circuit voltage relaxation curves for distinct voltage plateaus after each cycle to detect the in situ thermodynamic onset of lithium plating."
+        },
+        {
+          "text": "Cycle the cells across 50 to 100 repetitions at their assigned rates at 0 °C to quantify the rate of capacity fade and internal resistance growth under extended operation."
+        },
+        {
+          "text": "Interrupt cycling periodically to perform standard reference performance tests at 25 °C to decouple reversible capacity losses from permanent damage caused by accelerated degradation."
+        },
+        {
+          "text": "Conduct post-mortem teardown and scanning electron microscopy on harvested negative electrodes from target groups to physically confirm the maximum charging threshold that avoids metallic lithium deposition."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

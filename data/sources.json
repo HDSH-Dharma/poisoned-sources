@@ -1,0 +1,332 @@
+{
+  "retrieved_on": "2026-12-14",
+  "filters": "has_abstract:true,open_access.is_oa:true,best_oa_location.license:cc-by|cc0,type:article,language:en",
+  "queries": {
+    "temperature": "lithium-ion battery aging temperature capacity fade",
+    "charging_rate": "lithium-ion battery fast charging aging lithium plating",
+    "depth_of_discharge": "lithium-ion battery depth of discharge cycle aging",
+    "calendar_ageing": "lithium-ion battery calendar aging storage state of charge"
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "topic": "temperature",
+      "title": "Calendar Aging of Lithium-Ion Batteries: I. Impact of the Graphite Anode on Capacity Fade",
+      "year": 2016,
+      "abstract": "In this study, the calendar aging of lithium-ion batteries is investigated at different temperatures for 16 states of charge (SoCs) from 0 to 100%. Three types of 18650 lithium-ion cells, containing different cathode materials, have been examined. Our study demonstrates that calendar aging does not increase steadily with the SoC. Instead, plateau regions, covering SoC intervals of more than 20%–30% of the cell capacity, are observed wherein the capacity fade is similar. Differential voltage analyses confirm that the capacity fade is mainly caused by a shift in the electrode balancing. Furthermore, our study reveals the high impact of the graphite electrode on calendar aging. Lower anode potentials, which aggravate electrolyte reduction and thus promote solid electrolyte interphase growth, have been identified as the main driver of capacity fade during storage. In the high SoC regime where the graphite anode is lithiated more than 50%, the low anode potential accelerates the loss of cyclable lithium, which in turn distorts the electrode balancing. Aging mechanisms induced by high cell potential, such as electrolyte oxidation or transition-metal dissolution, seem to play only a minor role. To maximize battery life, high storage SoCs corresponding to low anode potential should be avoided.",
+      "doi": "https://doi.org/10.1149/2.0411609jes",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2464273419"
+    },
+    {
+      "id": "S02",
+      "topic": "temperature",
+      "title": "Aging of Tesla's 18650 Lithium-Ion Cells: Correlating Solid-Electrolyte-Interphase Evolution with Fading in Capacity and Power",
+      "year": 2017,
+      "abstract": "The long-term performance of commercial lithium-ion batteries used in today's electric vehicles is of utmost importance for automotive requirements. Here, we use Tesla's 18650 cells manufactured by Panasonic to elucidate the origins of capacity fading and impedance increase during both calendar and cycle aging. Full cell testing is systematically carried out at three different temperatures (25°C, 40°C, 60°C). The cells are galvanostatically cycled at different C-rates (0.33 C – 1 C) and calendar aging is monitored at 4 different state-of-charges (SOC). Operation at high temperatures turns out to have the largest effect on both the capacity and direct current (DC) impedance. As an example, after 500 cycles at 25°C and 40°C capacity fading is approximately 12%, while at 60°C the fading reaches 22%. Our DC impedance measurements reveal the same trend. Post mortem analysis indicate that aging is strongly related to changes of the solid electrolyte interphase (SEI). Hence, the changes in performance are correlated with the change in composition (and thickness) of the SEI formed. In particular, we quantitatively measure the formation of electrically insulating LiF and find a correlation between overall DC impedance of the cells and lithium fluoride of the SEI.",
+      "doi": "https://doi.org/10.1149/2.0171714jes",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2770739502"
+    },
+    {
+      "id": "S03",
+      "topic": "temperature",
+      "title": "Capacity Fade in Lithium-Ion Batteries and Cyclic Aging over Various State-of-Charge Ranges",
+      "year": 2019,
+      "abstract": "In order to develop long-lifespan batteries, it is of utmost importance to identify the relevant aging mechanisms and their relation to operating conditions. The capacity loss in a lithium-ion battery originates from (i) a loss of active electrode material and (ii) a loss of active lithium. The focus of this work is the capacity loss caused by lithium loss, which is irreversibly bound to the solid electrolyte interface (SEI) on the graphite surface. During operation, the particle surface suffers from dilation, which causes the SEI to break and then be rebuilt, continuously. The surface dilation is expected to correspond with the well-known graphite staging mechanism. Therefore, a high-power 2.6 Ah graphite/LiNiCoAlO2 cell (Sony US18650VTC5) is cycled at different, well-defined state-of-charge (SOC) ranges, covering the different graphite stages. An open circuit voltage model is applied to quantify the loss mechanisms (i) and (ii). The results show that the lithium loss is the dominant cause of capacity fade under the applied conditions. They experimentally prove the important influence of the graphite stages on the lifetime of a battery. Cycling the cell at SOCs slightly above graphite Stage II results in a high active lithium loss and hence in a high capacity fade.",
+      "doi": "https://doi.org/10.3390/su11236697",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2991208670"
+    },
+    {
+      "id": "S04",
+      "topic": "temperature",
+      "title": "Aging of Lithium-Ion Batteries in Electric Vehicles: Impact of Regenerative Braking",
+      "year": 2015,
+      "abstract": "In an electric vehicle, energy recovery during regenerative braking causes recharge periods of high current rate, which might damage the Li-ion traction battery. To determine the impact of regenerative braking on battery aging, an experimental cycle life study has been performed: Driving load profiles with different mag-nitudes of regenerative braking have been applied to high-energy Li-ion cells at different temperatures and states of charge (SoC). An additional calendar life study has enabled an identification of usage-dependent and usage-independent battery aging. After five months of cycling, corresponding to a driven distance of 50,000 km, cell degradation has varied substantially with different operation conditions. Our paper provides valuable new insights on the impact of regenerative braking on battery aging: A higher level of regenerative braking has generally led to reduced battery aging. This can be attributed to a reduction of lithium plating, as the depth of discharge is reduced with an increased amount of charge recovered by regenerative braking. Our study has shown that it is not the short-time recharging with high current rates, but the long-lasting charging periods, even with only low cur-rent rates, that promotes lithium plating. Moreover, the comparison of usage-dependent and usage-independ-ent battery aging has revealed that cyclic aging decreases with temperature, whereas calendar aging increases with temperature. Thus, battery life can be extended by optimized operating conditions.this paper, we provide advice for optimizing the operating conditions for Li-ion battery systems in electric vehicles. Not only regenerative braking, but also temperature and SoC, is considered for optimal operating strategies maximizing battery life. Based on the results of our experimental study, achieving a driven distance of 100,000km with only 10% capacity fade appears to be possible. Such a low battery aging is essential to promote the spread of electric vehicles, as it reduces the total cost of ownership, which is a prerequisite for the long-term success of electric vehicles.",
+      "doi": "https://doi.org/10.3390/wevj7010041",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2754781500"
+    },
+    {
+      "id": "S05",
+      "topic": "temperature",
+      "title": "Assessment of the calendar aging of lithium-ion batteries for a long-term—Space missions",
+      "year": 2023,
+      "abstract": "Energy availability is a critical challenge for space missions, especially for those missions designed to last many decades. Space satellites have depended on various combinations of radioisotope thermoelectric generators (RGTs), solar arrays, and batteries for power. For deep space missions lasting as long as 50 + years, batteries will also be needed for applications when there is no sunlight and RTGs cannot support peak power demand due to their insufficient specific power. This paper addresses the potential use of lithium-ion batteries for long-term space missions. Using data collected from the literature and internal experiments, a calendar aging model is developed to assess the capacity fade as a function of temperature, state-of-charge and time. The results for various LIB chemistries are used to identify the best candidate chemistries and determine the conditions, with a focus on low temperatures, that can best enable deep space missions.",
+      "doi": "https://doi.org/10.3389/fenrg.2023.1108269",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4319347849"
+    },
+    {
+      "id": "S06",
+      "topic": "temperature",
+      "title": "Temperature, Ageing and Thermal Management of Lithium-Ion Batteries",
+      "year": 2021,
+      "abstract": "Heat generation and therefore thermal transport plays a critical role in ensuring performance, ageing and safety for lithium-ion batteries (LIB). Increased battery temperature is the most important ageing accelerator. Understanding and managing temperature and ageing for batteries in operation is thus a multiscale challenge, ranging from the micro/nanoscale within the single material layers to large, integrated LIB packs. This paper includes an extended literature survey of experimental studies on commercial cells investigating the capacity and performance degradation of LIB. It compares the degradation behavior in terms of the influence of operating conditions for different chemistries and cell sizes. A simple thermal model for linking some of these parameters together is presented as well. While the temperature appears to have a large impact on ageing acceleration above room temperature during cycling for all studied cells, the effect of SOC and C rate appear to be rather cell dependent. Through the application of new simulations, it is shown that during cell testing, the actual cell temperature can deviate severely from the reported temperature depending on the thermal management during testing and C rate. It is shown, that the battery lifetime reduction at high C rates can be for large parts due to an increase in temperature especially for high energy cells and poor cooling during cycling studies. Measuring and reporting the actual battery (surface) temperature allow for a proper interpretation of results and transferring results from laboratory experiments to real applications.",
+      "doi": "https://doi.org/10.3390/en14051248",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3129226181"
+    },
+    {
+      "id": "S07",
+      "topic": "temperature",
+      "title": "Expanded In Situ Aging Indicators for Lithium-Ion Batteries with a Blended NMC-LMO Electrode Cycled at Sub-Ambient Temperature",
+      "year": 2021,
+      "abstract": "An important step toward safer and more reliable lithium-ion battery systems is the improvement of methods for detection and characterization of battery degradation. In this work, we develop and track aging indicators over the life of 18650-format lithium-ion batteries with a blended NMC532-LMO positive electrode and graphite negative electrode. Cells are cycled until reaching 80% of their original capacity under combinations of four cycling conditions: ambient and sub-ambient temperatures (29 °C and 10 °C) and fast and mild rates (2.7 and 1.0C). Loss of lithium inventory dominates aging for all cases, with additional loss of NMC capacity under the combination of sub-ambient temperature and mild rate. A novel, easily acquired polarization factor complements capacity fade analysis; it correlates well with impedance and galvanostatic cycle life and indicates changes in active aging processes. These processes are further revealed by differential voltage analysis (DVA) and incremental capacity analysis (ICA). New indicators and aging scenarios are evaluated for these techniques and supported by post mortem analysis. From in operando cycling data and a single, slow discharge curve, these four methods (capacity fade, polarization factor, DVA, and ICA) comprise a simple, explanatory, and non-invasive toolbox for evaluating aging in lithium-ion battery systems.",
+      "doi": "https://doi.org/10.1149/1945-7111/ac2d17",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3204667073"
+    },
+    {
+      "id": "S08",
+      "topic": "temperature",
+      "title": "Modelling capacity fade in silicon-graphite composite electrodes for lithium-ion batteries",
+      "year": 2021,
+      "abstract": "Silicon-based composite electrodes in lithium ion batteries attract increasing attention because of their high theoretical capacity. Here, numerical simulations are used to better understand the interplay between electrochemical and morphological behavior of the silicon-graphite (1:2.7) composite electrode during galvanostatic cycling. Finite element methodology is used to solve a one-dimensional model based on the porous electrode and concentrated solution theory. Porosity changes in the silicon electrode and solid electrolyte interphase layer growth are also included in the model. The simulation results show that at lower rates, the electrode with high initial porosity is being fully utilized before the lower cut-off potential is reached. When comparing the computational results with experimental observations, it can be seen that the main reason for capacity fade is the increase in tortuosity in the diffusion pathway of lithium ions due to cracking of the silicon composite electrode upon electrochemical cycling.",
+      "doi": "https://doi.org/10.1016/j.electacta.2021.138067",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3133621539"
+    },
+    {
+      "id": "S09",
+      "topic": "charging_rate",
+      "title": "A Study on the Influence of Lithium Plating on Battery Degradation",
+      "year": 2020,
+      "abstract": "Within Li-ion batteries, lithium plating is considered as one of the main reasons behind the capacity fade that occurs during low temperature and fast charging conditions. Previous studies indicate that plating is influenced by the levels of loss of lithium inventory (LLI) and the loss of active material (LAM) present in a battery. However, it is not clear from the literature on how lithium plating influences battery degradation in terms of LAM and LLI. Quantifying the undesirable impacts of lithium plating can help in understanding its impact on battery degradation and feedback effects of previous lithium plating on the formation of present plating. This study aims to quantify the degradation modes of lithium plating: LLI, LAM at the electrode level. A commercial Li-ion cell was first, aged using two different cases: with and without lithium plating. Second, a degradation diagnostic method is developed to quantify the degradation modes based on their measurable effects on open-circuit voltage (OCV) and cell capacity. The results highlight that LAMNE and LLI levels under the fast charge profile are increased by 10% and 12%, respectively, compared to those under the less aggressive charge profile. Further, limitations of the degradation analysis methods are discussed.",
+      "doi": "https://doi.org/10.3390/en13133458",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3038167050"
+    },
+    {
+      "id": "S10",
+      "topic": "charging_rate",
+      "title": "Review—Lithium Plating Detection Methods in Li-Ion Batteries",
+      "year": 2020,
+      "abstract": "Lithium-ion batteries (LiB) offer a low-cost, long cycle-life and high energy density solution to the automotive industry. There is a growing need of fast charging batteries for commercial application. However, under certain conditions of high currents and/or low temperatures, the chance for Li plating increases. If the anode surface potential falls below 0 V vs Li/Li +, the formation of metallic Li is thermodynamically feasible. Therefore, determination of accurate Li plating curve is crucial in estimating the boundary conditions for battery operation without compromising life and safety. There are various electrochemical and analytical methods that are employed in deducing the Li plating boundary of the Li-ion batteries. The present paper reviews the common test methods and analysis that are currently utilized in Li plating determination. Knowledge gaps are identified, and recommendations are made for the future development in the determination and verification of Li plating curve in terms of modeling and analysis.",
+      "doi": "https://doi.org/10.1149/1945-7111/abd3b8",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3112368936"
+    },
+    {
+      "id": "S11",
+      "topic": "charging_rate",
+      "title": "Identification of Lithium Plating in Lithium-Ion Batteries by Electrical and Optical Methods",
+      "year": 2020,
+      "abstract": "The detection of lithium plating is a key enabler for the development of fast charging techniques. This work compares different plating detection methods to assess the validity of electrical stripping detection methods. To achieve this, we charged a commercial battery cell under different charging regimes regarding temperature, cooling, current, and maximum voltage. Indicators for plating were collected by electrical stripping measurements as well as optical and laser microscopy measurements on fully charged disassembled cells. The results of the electrical measurements agree with a previous publication by Campbell et al. The disassembled cell shows obvious indications of plating in the form of discolored regions and microscopic indications in the form of dendritic structures on the anodes.",
+      "doi": "https://doi.org/10.1149/1945-7111/ab8f5a",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3023569261"
+    },
+    {
+      "id": "S12",
+      "topic": "charging_rate",
+      "title": "The Dilemma of C-Rate and Cycle Life for Lithium-Ion Batteries under Low Temperature Fast Charging",
+      "year": 2022,
+      "abstract": "Electric vehicles (EVs) in severe cold regions face the real demand for fast charging under low temperatures, but low-temperature environments with high C-rate fast charging can lead to severe lithium plating of the anode material, resulting in rapid degradation of the lithium-ion battery (LIB). In this paper, by constructing an electrode–thermal model coupling solid electrolyte interphase (SEI) growth and lithium plating, the competition among different factors of capacity degradation under various ambient temperatures and C-rates are systematically analyzed. In addition, the most important cause of rapid degradation of LIBs under low temperatures are investigated, which reveal the change pattern of lithium plating with temperature and C-rate. The threshold value and kinetic law of lithium plating are determined, and a method of lithium-free control under high C-rate is proposed. Finally, by studying the average aging rate of LIBs, the reasons for the abnormal attenuation of cycle life at lower C-rates are ascertained. Through the chromaticity diagram of the expected life of LIBs under various conditions, the optimal fast strategy is explored, and its practical application in EVs is also discussed. This study can provide a useful reference for the development of high-performance and high-safety battery management systems to achieve fine management.",
+      "doi": "https://doi.org/10.3390/batteries8110234",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4308974960"
+    },
+    {
+      "id": "S13",
+      "topic": "charging_rate",
+      "title": "The Effects of Defects on Localized Plating in Lithium-Ion Batteries",
+      "year": 2015,
+      "abstract": "This work investigates how local cell defects can induce local lithium deposition and dendrite growth in a lithium-ion cell that appears to otherwise be performing correctly. Using local pore closure in the battery separator as a model defect, we experimentally demonstrate the occurrence of local lithium deposition during cycling in coin cells containing deliberately manufactured local regions of separator pore closure. We further investigate the local plating phenomena observed in these experiments using an axisymmetric finite element model of the defect-containing coin cell geometry. Our simulations show that the pore closure acts as an \"electrochemical concentrator,\" creating locally high currents and overpotentials in the adjacent electrodes. This leads to lithium plating if the local overpotential exceeds equilibrium potential in the negative electrode. We examine the sensitivity of the local plating behavior to various materials, geometric, and operating parameters to identify mitigation strategies. The results of this work can be generalized to any defect that creates spatially non-uniform current distributions.",
+      "doi": "https://doi.org/10.1149/2.1051507jes",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2042467936"
+    },
+    {
+      "id": "S14",
+      "topic": "charging_rate",
+      "title": "Review—“Knees” in Lithium-Ion Battery Aging Trajectories",
+      "year": 2022,
+      "abstract": "Lithium-ion batteries can last many years but sometimes exhibit rapid, nonlinear degradation that severely limits battery lifetime. In this work, we review prior work on “knees” in lithium-ion battery aging trajectories. We first review definitions for knees and three classes of “internal state trajectories” (termed snowball, hidden, and threshold trajectories) that can cause a knee. We then discuss six knee “pathways”, including lithium plating, electrode saturation, resistance growth, electrolyte and additive depletion, percolation-limited connectivity, and mechanical deformation—some of which have internal state trajectories with signals that are electrochemically undetectable. We also identify key design and usage sensitivities for knees. Finally, we discuss challenges and opportunities for knee modeling and prediction. Our findings illustrate the complexity and subtlety of lithium-ion battery degradation and can aid both academic and industrial efforts to improve battery lifetime.",
+      "doi": "https://doi.org/10.1149/1945-7111/ac6d13",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4229052262"
+    },
+    {
+      "id": "S15",
+      "topic": "charging_rate",
+      "title": "Fast‐charging of lithium‐ion batteries: A review of electrolyte design aspects",
+      "year": 2023,
+      "abstract": "Lithium‐ion batteries (LIBs) with fast‐charging capabilities have the potential to overcome the “range anxiety” issue and drive wider adoption of electric vehicles. The U.S. Advanced Battery Consortium has set a goal of fast charging, which requires charging 80% of the battery's state of charge within 15 min. However, the polarization effects under fast‐charging conditions can lead to electrode structure degradation, electrolyte side reactions, lithium plating, and temperature rise, which are highly linked to the thermodynamic and kinetic properties of electrolytes. The conventional nonaqueous electrolytes used in LIBs consist of carbonate and cannot support fast‐charging without compromising performance and lifespan. This review outlines the challenges of fast‐charging LIBs and the requirements of electrolytes suitable for fast‐charging. Additionally, recent developments in fast‐charging electrolytes from four key perspectives: electrolyte additives, low‐viscosity co‐solvents, high concentration or localized high‐concentration electrolytes, and advanced electrolytes are summarized. Furthermore, this review provides insights for the design of fast‐charging electrolytes based on the mechanism of charging process and offers an overview of the current state and future direction of the field.",
+      "doi": "https://doi.org/10.1002/bte2.20230018",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4385708223"
+    },
+    {
+      "id": "S16",
+      "topic": "charging_rate",
+      "title": "Method—Impedance Modeling of Lithium Plating During Fast Charging of Lithium-Ion Cells to Derive Monitoring Strategies",
+      "year": 2024,
+      "abstract": "Lithium-ion batteries play a key role in electrifying the transport sector. However, short charging times are crucial for consumers to accept battery electric vehicles (BEV). Fast charging makes the battery vulnerable to lithium plating, which leads to rapid cell aging and can cause a thermal runaway. Hence, a strict criterion in the optimization and adaption of fast charging processes is avoiding lithium plating. Simple plating detection methods are needed to optimize and adjust charging strategies precisely. In this study, a stepwise simplification of a lithium plating detection method from a three-electrode setup to a full cell setup is deduced. An equivalent circuit model is used to explain a sudden drop in cell impedance during fast charging, which is a characteristic feature of the lithium plating onset. This feature also appears in the full cell impedance and can be observed by measuring the impedance at one single frequency. Suitable frequencies lie in a low frequency range, where the measurements can be performed with simple devices that may be integrated into a BEV’s battery management system (BMS). Measuring the lithium plating behavior during operation over its lifespan allows continuous adjusting of the charging strategy, which enables faster charging and improves safety.",
+      "doi": "https://doi.org/10.1149/1945-7111/ad92dc",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4404353788"
+    },
+    {
+      "id": "S17",
+      "topic": "depth_of_discharge",
+      "title": "Impact of micro-cycles on the lifetime of lithium-ion batteries: An experimental study",
+      "year": 2022,
+      "abstract": "Experimental aging studies are commonly conducted on lithium-ion batteries by full charge and discharge cycles. However, such profiles may differ from the actual operation of batteries in electric vehicles and stationary applications, where they are subjected to different partial charges and discharges. These partial cycles, which take place during a main charge or discharge process, are called micro-cycles if their depth of discharge is <2 %. A number of authors have pointed out the relevance of the time resolution to estimate the energy throughput of a battery due to these micro-cycles in applications such as renewable microgrids. However, to the best of our knowledge, there are no experimental studies in the literature that assess the impact of these micro-cycles on battery degradation. In this article, the impact of micro-cycles on the loss of performance of a lithium-ion battery is experimentally studied. The results show that micro-cycles have a negligible, or even positive effect on the aging of lithium-ion cells compared to the aging caused by full cycles. In fact, if charge throughput or equivalent full cycles are used to measure the use of a battery, then cells subjected to micro-cycles exhibit a 50 % extended lifetime compared to cells only subjected to full cycles. More precisely, cells including micro-cycles with depth of discharge of 0.5 % lasted for nearly 3000 equivalent full cycles, whereas cells aged under standard deep cycles lasted for no >1500. Nevertheless, if the number of deep cycles, disregarding micro-cycles, is the unit to measure battery use, then the degradation of cells with and without micro-cycles is similar. Based on this result, the number of cycles can be identified as a more accurate variable to measure the use of a cell, in comparison to charge throughput.",
+      "doi": "https://doi.org/10.1016/j.est.2022.105343",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4290708855"
+    },
+    {
+      "id": "S18",
+      "topic": "depth_of_discharge",
+      "title": "A Generic Cycle Life Model for Lithium-Ion Batteries Based on Fatigue Theory and Equivalent Cycle Counting",
+      "year": 2020,
+      "abstract": "This paper proposes a cycle life model for lithium-ion batteries. The main objective of this work is to facilitate the electrical simulation of lithium-ion battery aging (due to cycling), and its impact on battery capacity and internal resistance. Most of the reported cycle life models are either: a) physics based, with parameters difficult to retrieve or b) semi-empirical, where the parameter identification process requires large amount of experimental data, huge manpower and test duration lasting from months to years. Moreover, these models tend to be valid only for the underlying battery and not for other battery types. This makes the simulation of lithium-ion batteries cycling effects, difficult to achieve, expensive and time consuming. The model proposed in this paper is based on simple physical equations from fatigue theory and equivalent cycle counting. The parameter identification process is straightforward and requires only few data from battery datasheets and limited (or short duration) cycling experiments. The proposed model is generic and able to represent the impact of common cycle life factors such as: depth-of-discharge (DoD), temperature and C-rate. The model is validated using two lithium-ion battery types (LFP-LiFePO4and NMC-LiNiMnCoO2) and simulation results are close to reality with an error within ±1.5% compared to experimental results.",
+      "doi": "https://doi.org/10.1109/ojies.2020.3015396",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3048918085"
+    },
+    {
+      "id": "S19",
+      "topic": "depth_of_discharge",
+      "title": "Development and Use of a Lithium-Metal Reference Electrode in Aging Studies of Lithium-Ion Batteries",
+      "year": 2014,
+      "abstract": "The development and implementation of an in situ lithium-metal reference electrode for use in lithium-ion cells is described. The reference electrode is inserted into cylindrical, commercially available 1.2 Ah lithium-ion cells via perforation of the cell's outer metallic casing. The reference electrode is used to investigate voltage characteristics of the individual electrodes throughout calendar (i.e., zero duty) aging and duty cycle aging regimes. The response of the electrode voltages (vs. reference) to a given current pulse prior to and during interruptions of the aging regime indicates that the resistance of the positive-electrode is much larger than that of the negative electrode. Prior to aging, the ratio of the positive electrode resistance to that of the negative electrode is approximately two. After aging, the resistance of the positive electrode nearly triples, resulting in a ratio of approximately six, with the resistance of the negative electrode remaining approximately unchanged for both calendar- and cycle-aging regimes. The changes in the cell's coulombic capacity at various discharge rates are also characterized and indicate the additional contribution of cycle aging over the calendar aging alone to the capacity loss of cells. Furthermore, both \"charge depletion\" and \"charge sustaining\" cycle aging were investigated and indicates the added stress of charge depletion operation.",
+      "doi": "https://doi.org/10.1149/2.062406jes",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2117555335"
+    },
+    {
+      "id": "S20",
+      "topic": "depth_of_discharge",
+      "title": "A Comprehensive Review on the Characteristics and Modeling of Lithium-Ion Battery Aging",
+      "year": 2021,
+      "abstract": "Battery aging is one of the critical problems to be tackled in battery research, as it limits the power and energy capacity during the battery’s life. Therefore, optimizing the design of battery systems requires a good understanding of aging behavior. Due to their simplicity, empirical and semiempirical models (EMs) are frequently used in smart charging studies, feasibility studies, and cost analyses studies, among other uses. Unfortunately, these models are prone to significant estimation errors without appropriate knowledge of their inherent limitations and the interdependence between stress factors. This article presents a review of empirical and semiempirical modeling techniques and aging studies, focusing on the trends observed between different studies and highlighting the limitations and challenges of the various models. First, we summarize the main aging mechanisms in lithium-ion batteries. Next, empirical modeling techniques are reviewed, followed by the current challenges and future trends, and a conclusion. Our results indicate that the effect of stress factors is easily oversimplified, and their correlations are often not taken into account. The provided knowledge in this article can be used to evaluate the limitations of aging models and improve their accuracy for various applications.",
+      "doi": "https://doi.org/10.1109/tte.2021.3138357",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4205525415"
+    },
+    {
+      "id": "S21",
+      "topic": "depth_of_discharge",
+      "title": "Research on Aging Evolution and Safety Characteristics of Lithium-Ion Batteries Cycling at Low Temperature",
+      "year": 2025,
+      "abstract": "Complex operating conditions, such as low temperature, can affect the degradation and safety stability of lithium-ion batteries (LIBs). This paper conducts research on the aging evolution and safety characteristics of LIBs under low-temperature conditions (−20 °C), to reveal the change laws of battery degradation and the trends of thermal parameters of aging LIBs. Cycling and charging/discharging experiments under low temperatures were conducted to collect realistic battery data. Various factors such as temperature, cycle number, charging/discharging rate, and depth of discharge/charge (DOD/DOC) are taken into consideration to test the battery cycling and thermal performance. With collected experimental results, basic electrical states of LIBs such as open-circuit voltage (OCV), internal resistance, and capacity are presented. Then, the capacity loss and internal resistance growth are also described and analyzed under various charge/discharge rates and DODs/DOCs. The experimental results show that low temperatures cause an almost 30% increase in polarization resistance, with nonlinear changes in total internal resistance. Moreover, the battery capacity and internal resistance also have extreme points with different charge/discharge rates under −20 °C, which may demonstrate that the charge/discharge rates of LIBs can be optimized under low temperature. Thermal runaway (TR) experiments were also conducted, and the self-heating rate and other indices are presented to show that an aging battery under low temperature still holds large energy to develop TR. The aging trends of LIBs under low temperatures are summarized, and battery safety is clarified to provide a reference for battery lifetime and safety management under low-temperature conditions.",
+      "doi": "https://doi.org/10.3390/batteries11110396",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4415644704"
+    },
+    {
+      "id": "S22",
+      "topic": "depth_of_discharge",
+      "title": "Lithium-ion battery degradation: how to model it",
+      "year": 2022,
+      "abstract": "Predicting lithium-ion battery degradation is worth billions to the global automotive, aviation and energy storage industries, to improve performance and safety and reduce warranty liabilities. However, very few published models of battery degradation explicitly consider the interactions between more than two degradation mechanisms, and none do so within a single electrode. In this paper, the first published attempt to directly couple more than two degradation mechanisms in the negative electrode is reported. The results are used to map different pathways through the complicated path dependent and non-linear degradation space. Four degradation mechanisms are coupled in PyBaMM, an open source modelling environment uniquely developed to allow new physics to be implemented and explored quickly and easily. Crucially it is possible to see 'inside the model and observe the consequences of the different patterns of degradation, such as loss of lithium inventory and loss of active material. For the same cell, five different pathways that can result in end-of-life have already been found, depending on how the cell is used. Such information would enable a product designer to either extend life or predict life based upon the usage pattern. However, parameterization of the degradation models remains as a major challenge, and requires the attention of the international battery community.",
+      "doi": "https://doi.org/10.1039/d2cp00417h",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4220872940"
+    },
+    {
+      "id": "S23",
+      "topic": "depth_of_discharge",
+      "title": "Impact of Dynamic Driving Loads and Regenerative Braking on the Aging of Lithium-Ion Batteries in Electric Vehicles",
+      "year": 2017,
+      "abstract": "In an electric vehicle (EV), the battery load profiles differ considerably from standard laboratory test procedures, which typically apply constant currents for discharging. Due to the acceleration and deceleration of the vehicle, the battery load is highly dynamic and also contains recharging pulses with higher currents due to regenerative braking. This paper presents an experimental aging study based on a representative driving load profile to investigate battery aging in EVs. The aging study focusses on the impact of regenerative braking on battery aging at different temperatures and SoCs. Moreover, it examines different cycle depths and compares dynamic driving loads to constant current discharging. The study reveals different sensitivities of calendar aging and cycle aging to temperature: Whereas calendar aging decreases with lower temperature, cycle aging increases and also becomes sensitive to the dynamics of the load profile. Cycling up to 200,000 km exhibits that regenerative braking has a beneficial effect on the battery lifetime as it reduces the cycle depth. This lowers the capacity fade and the resistance increase considerably. Furthermore, our paper explains capacity recovery effects occurring after cycling at high SoCs only and presents basic strategies to minimize battery degradation in EVs.",
+      "doi": "https://doi.org/10.1149/2.0801713jes",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2762082327"
+    },
+    {
+      "id": "S24",
+      "topic": "depth_of_discharge",
+      "title": "Aging aware operation of lithium-ion battery energy storage systems: A review",
+      "year": 2022,
+      "abstract": "The amount of deployed battery energy storage systems (BESS) has been increasing steadily in recent years. For newly commissioned systems, lithium-ion batteries have emerged as the most frequently used technology due to their decreasing cost, high efficiency, and high cycle life. As a result of a multitude of cell internal aging mechanisms, lithium-ion batteries are subject to degradation. The effects of degradation, in particular decreasing capacity, increasing resistance, and safety implications, can have significant impact on the economics of a BESS. Influenced by aging stress factors such as the state of charge , charge–discharge rate, cycle count, and temperature, the extent of degradation is directly affected by the operating conditions. Significant amount of literature can be found that focuses on aging aware operation of BESSs. In this review, we provide an overview of relevant aging mechanisms as well as degradation modeling approaches, and deduce the key aspects from the state of the art in those topics for BESS operation. Following that, we review and categorize methods that aim to increase BESS lifetime by accounting for battery degradation effects in the operation strategy. The literature shows that using empirical or semi-empirical degradation models as well as the exact solution approach of mixed integer linear programming are particularly common for that purpose, as is the method of defining aging costs for the objective function. Furthermore, through a simulation case study, we identify the most relevant stress factors that influence degradation for the key applications of self consumption increase, peak shaving, and frequency containment reserve.",
+      "doi": "https://doi.org/10.1016/j.est.2022.105634",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4296628951"
+    },
+    {
+      "id": "S25",
+      "topic": "calendar_ageing",
+      "title": "Gaussian Process Regression With Automatic Relevance Determination Kernel for Calendar Aging Prediction of Lithium-Ion Batteries",
+      "year": 2019,
+      "abstract": "Battery calendar aging prediction is of extreme importance for developing durable electric vehicles. This article derives machine learning-enabled calendar aging prediction for lithium-ion batteries. Specifically, the Gaussian process regression (GPR) technique is employed to capture the underlying mapping among capacity, storage temperature, and state-of-charge. By modifying the isotropic kernel function with an automatic relevance determination (ARD) structure, high relevant input features can be effectively extracted to improve prediction accuracy and robustness. Experimental battery calendar aging data from nine storage cases are utilized for model training, validation, and comparison, which is more meaningful and practical than using the data from a single condition. Illustrative results demonstrate that the proposed GPR model with ARD Matern32 (M32) kernel outperforms other counterparts and can achieve reliable prediction results for all storage cases. Even for the partial-data training test, multistep prediction test, and accelerated aging training test, the proposed ARD-based GPR model is still capable of excavating the useful features, therefore offering good generalization ability and accurate prediction results for calendar aging under various storage conditions. This is the first-known data-driven application that utilizes the GPR with ARD kernel to perform battery calendar aging prognosis.",
+      "doi": "https://doi.org/10.1109/tii.2019.2941747",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2978202285"
+    },
+    {
+      "id": "S26",
+      "topic": "calendar_ageing",
+      "title": "Depletion of Electrolyte Salt Upon Calendaric Aging of Lithium-Ion Batteries and its Effect on Cell Performance",
+      "year": 2024,
+      "abstract": "The trend for increased nickel content in layered transition metal oxide cathode active materials and increasing charging cut-off voltages aggravates aging of lithium-ion battery cells at high state of charge (SOC). We investigate the calendaric aging behavior of large-format automotive prototype cells and laboratory single-layer pouch cells at high but realistic cell voltages/SOCs and demonstrate that electrolyte oxidation in combination with follow-up reactions can cause a significant loss of the LiPF6 salt in the electrolyte. For this, we analyze the LiPF6 concentration in aged cells, the generation of H2 upon storage, and the cell resistance for different aging conditions. We show that the LiPF6 loss is a critical aging phenomenon, as it cannot readily be detected by capacity fading measurements at low/medium C-rates or by cell resistance measurements, while it severely reduces rate and fast-charging capability. Under certain circumstances, LiPF6 loss can even lead to a temporary capacity increase due to conversion of the conducting salt in the electrolyte to cyclable lithium in the active material. Finally, we suggest a possible reaction mechanism and a simple accounting model to keep track of how different side reactions involved in LiPF6 loss change the cyclable lithium inventory of a lithium-ion cell.",
+      "doi": "https://doi.org/10.1149/1945-7111/ad4821",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4396686355"
+    },
+    {
+      "id": "S27",
+      "topic": "calendar_ageing",
+      "title": "Calendar Aging of NCA Lithium-Ion Batteries Investigated by Differential Voltage Analysis and Coulomb Tracking",
+      "year": 2016,
+      "abstract": "Calendar aging of lithium-ion cells is investigated by storing commercial 18650 cells with NCA cathode and graphite anode at different states of charge and temperatures. The resulting capacity fades are analyzed by differential voltage analysis (DVA) and coulometry. DVA reveals that the capacity fade results mainly from a shift in the electrode balancing due to a reduced inventory of cyclable lithium. Moreover, DVA confirms that the capacity fade strongly correlates with the anode potential. The observed loss of cyclable lithium is further analyzed by coulomb tracking, which stands for creating a continuous ampere-hour balance from all individual measurements performed with an examined cell and tracking the slippage of charging and discharging endpoints. It reveals the extent of anodic and cathodic side reactions during the storage periods and their effect on the inventory of cyclable lithium. Anodic side reactions, which are related to electrolyte reduction and passivation layer growth, can be identified as the main driver of capacity fade. Coulomb tracking also discloses that increasing cathodic side reactions can reduce the irreversible capacity fade, particularly for storage at very high SoC, which is likely to be misinterpreted as decelerated aging reactions. Evaluating also the reversible capacity fade prevents such a misconception.",
+      "doi": "https://doi.org/10.1149/2.0091701jes",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2527877831"
+    },
+    {
+      "id": "S28",
+      "topic": "calendar_ageing",
+      "title": "Application of Variable-Order Fractional Calculus to the Modeling of Calendar Aging in Lithium-Ion Batteries",
+      "year": 2023,
+      "abstract": "Battery aging is one of the key challenges that electrochemical energy storage faces. Models for both cycling and calendar aging are valuable for quantitatively assessing their contribution to overall capacity loss. Since batteries are stored and employed under varying conditions of temperature and state of charge in their real-life operation, the availability of a suitable model to anticipate the outcome of calendar aging in lithium-ion batteries under dynamic conditions is of great interest. In this article, we extend a novel model to predict the capacity loss due to calendar aging by using variable-order fractional calculus. For this purpose, some theoretical difficulties posed by variable-order definitions are discussed and compared by applying them to fit experimental results with a multi-parameter optimization procedure. We show that employing a variable-order model allows for a significant improvement in accuracy and predictive ability with respect to its constant-order counterpart. We conclude that variable-order models constitute an interesting alternative for reproducing complex behavior in dynamical systems, such as aging in lithium-ion batteries.",
+      "doi": "https://doi.org/10.3390/en16052484",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4323318210"
+    },
+    {
+      "id": "S29",
+      "topic": "calendar_ageing",
+      "title": "Calendar Aging and Gas Generation in Commercial Graphite/NMC-LMO Lithium-Ion Pouch Cell",
+      "year": 2017,
+      "abstract": "The calendar life of a commercial graphite/NMC-LMO lithium-ion battery is assessed under various storage temperature (35°C and 60°C) and state-of-charge (0% and 100%) conditions. Virtually no degradation is observed for cells stored at 0% SOC as expected, whereas those aged for 9 months in a fully charged state at 35°C and 60°C lose ∼10% and ∼43% of their capacity, respectively. Differential-voltage analysis of periodic cell cycling data and post-mortem examination of the aged electrodes are used to identify degradation modes. Three main sources of high-temperature capacity loss are identified: i) electrode dry-out due to gas formation (∼30%), ii) loss of cyclable lithium (∼10%) and iii) cathode active material loss (∼3%). Cells stored at a lower temperature of 35°C experience little gas generation and degrade primarily through the loss of Li inventory. The analysis shows that similar amounts of cyclable Li are consumed by side reactions during calendar aging at both storage temperatures of 35°C and 60°C. Non-destructive compression (1.0–5.0 psi) of the aged pouch cells during discharge is shown to improve their capacity by ∼15%. This effect is attributed to the redistribution of gas bubbles inside the pouch cell by the applied pressure.",
+      "doi": "https://doi.org/10.1149/2.0241714jes",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W2767205293"
+    },
+    {
+      "id": "S30",
+      "topic": "calendar_ageing",
+      "title": "Calendar aging model for lithium-ion batteries considering the influence of cell characterization",
+      "year": 2021,
+      "abstract": "To optimize costs and ensure safety, investigation and modeling of battery aging is very important. Calendar aging analysis consist of a periodic sequence of calendar aging and cell characterization. The influence of the characterization on the results of the calendar aging investigation has been assumed to be negligible so far. Nevertheless, the characterization measurements of different studies, especially the important capacity measurement, differ fundamentally. This could have an impact on the results of capacity and resistance change in calendar aging. In this paper, the effect of characterization is quantified for the first time, using periodic characterization measurements. A significant influence in the form of capacity increase and resistance decrease is found. It can be explained by an increase in the active electrode surface area caused by the characterization measurement. Therefore, the cell characterization is a new possible source for capacity increase in calendar aging. As an important result, in future studies capacity measurements should be performed with small currents below 1C to reduce the influence of characterization on the results. Additionally, a correction of the characterization effect can be done according to the presented method.",
+      "doi": "https://doi.org/10.1016/j.est.2021.103506",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3215773213"
+    },
+    {
+      "id": "S31",
+      "topic": "calendar_ageing",
+      "title": "Impact of temperature and state-of-charge on long-term storage degradation in lithium-ion batteries: an integrated P2D-based degradation analysis",
+      "year": 2025,
+      "abstract": "This study utilizes a Pseudo-Two-Dimensional (P2D) model to predict calendar aging in LiFePO4/graphite lithium-ion batteries, emphasizing temperature and state-of-charge (SOC) impacts. Implemented in COMSOL Multiphysics, the P2D framework simulates solid electrolyte interphase (SEI) growth and electrolyte conductivity loss, driven by parasitic redox reactions at the electrode-electrolyte interface, modeled using Arrhenius and Tafel kinetics. Validated against experimental data across five temperature-SOC conditions, the P2D model achieves root mean square errors below 0.9. Results show synergistic degradation, with SEI thickness exceeding 300 nm and conductivity loss over 20% after 36 months at 55 °C and 90% SOC. Higher SOCs intensify SEI growth due to electrolyte instability at elevated anode potentials. This P2D-based, chemically grounded approach provides mechanistic insights into storage degradation, enabling optimized battery management and storage strategies to enhance lifespan and reliability for electric vehicles and grid applications.",
+      "doi": "https://doi.org/10.1039/d5ra03735b",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W4411958047"
+    },
+    {
+      "id": "S32",
+      "topic": "calendar_ageing",
+      "title": "The Degradation Behavior of LiFePO4/C Batteries during Long-Term Calendar Aging",
+      "year": 2021,
+      "abstract": "With widespread applications for lithium-ion batteries in energy storage systems, the performance degradation of the battery attracts more and more attention. Understanding the battery’s long-term aging characteristics is essential for the extension of the service lifetime of the battery and the safe operation of the system. In this paper, lithium iron phosphate (LiFePO4) batteries were subjected to long-term (i.e., 27–43 months) calendar aging under consideration of three stress factors (i.e., time, temperature and state-of-charge (SOC) level) impact. By means of capacity measurements and resistance calculation, the battery’s long-term degradation behaviors were tracked over time. Battery aging models were established by a simple but accurate two-step nonlinear regression approach. Based on the established model, the effect of the aging temperature and SOC level on the long-term capacity fade and internal resistance increase of the battery is analyzed. Furthermore, the storage life of the battery with respect to different stress factors is predicted. The analysis results can hopefully provide suggestions for optimizing the storage condition, thereby prolonging the lifetime of batteries.",
+      "doi": "https://doi.org/10.3390/en14061732",
+      "license": "cc-by",
+      "openalex_id": "https://openalex.org/W3135919329"
+    }
+  ]
+}

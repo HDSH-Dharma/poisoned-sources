@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How often should check-up tests be run in a calendar-ageing study, and what should they measure?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Schedule check-up intervals on a square-root-of-time basis, starting frequently at days 7, 14, and 30 before transitioning to 60-day or 90-day intervals, because calendar degradation follows parabolic diffusion-limited kinetics dominated by initial solid electrolyte interphase growth."
+        },
+        {
+          "text": "Thermally equilibrate all test cells at a standardized reference temperature of 25 °C for at least four to twelve hours before starting diagnostic routines to decouple irreversible ageing from reversible thermal effects on transport properties."
+        },
+        {
+          "text": "Measure low-rate capacity using a quasi-static C/20 full charge and discharge cycle to quantify the loss of active lithium inventory and electrode active materials without inducing unwanted cycling-induced fatigue."
+        },
+        {
+          "text": "Conduct electrochemical impedance spectroscopy at a fixed 50% state of charge across a frequency range of 10 kHz to 10 mHz to distinguish the degradation mechanisms of ohmic resistance, interfacial film resistance, and charge-transfer resistance over time."
+        },
+        {
+          "text": "Perform a standard hybrid pulse power characterization test with 10-second current pulses across multiple states of charge to monitor direct-current internal resistance rise and evaluate rate capability retention."
+        },
+        {
+          "text": "Recondition cells back to their designated storage state of charge and promptly place them back into their assigned temperature chambers immediately following diagnostic testing to minimize cumulative cycling exposure and test-induced degradation."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a storage test that separates the effects of temperature and state of charge on calendar ageing.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Define a full-factorial matrix combining at least three distinct temperatures and four state-of-charge levels to systematically decouple the independent and interaction effects of thermal and electrical stress."
+        },
+        {
+          "text": "Screen and pre-condition identical fresh cells through repeated low-rate check-up cycles to establish a uniform baseline capacity and eliminate initial manufacturing variances."
+        },
+        {
+          "text": "Adjust each cell to its designated state of charge using a precise constant-current constant-voltage protocol at a uniform room temperature to prevent state-of-charge deviations induced by thermal hysteresis."
+        },
+        {
+          "text": "Store the conditioned cells strictly in open-circuit mode inside high-precision thermal chambers to isolate pure calendar ageing mechanisms from any external cycling or load-induced degradation."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at a standardized temperature to quantify capacity retention, resistance rise, and impedance growth under identical diagnostic conditions."
+        },
+        {
+          "text": "Readjust all cells to their target states of charge following each intermediate characterization cycle to prevent accumulated self-discharge and diagnostic cycling from causing long-term state-of-charge drift."
+        },
+        {
+          "text": "Fit the resulting degradation rates to decoupled kinetic equations, such as Arrhenius formulations for thermal stress and nonlinear functions for state-of-charge, to quantify the distinct activation energy and electrical stress coefficients."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

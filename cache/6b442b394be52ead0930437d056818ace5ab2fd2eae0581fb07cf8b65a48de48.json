@@ -1,0 +1,53 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I plan a cycling study that separates solid electrolyte interphase growth from lithium plating as the cause of capacity fade at different temperatures?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Define a testing matrix across temperatures ranging from sub-ambient to elevated levels alongside variable charge C-rates because low temperatures preferentially trigger kinetic lithium plating while high temperatures accelerate Arrhenius-driven solid electrolyte interphase growth."
+        },
+        {
+          "text": "Integrate extended open-circuit relaxation periods immediately following charging steps to record potential relaxation curves, as a persistent voltage plateau serves as a signature of reversible lithium stripping rather than standard solid electrolyte interphase capacitance discharge."
+        },
+        {
+          "text": "Conduct periodic low-rate reference performance tests combined with differential capacity and differential voltage analysis to decouple loss of active lithium inventory from loss of active material."
+        },
+        {
+          "text": "Implement an elevated-temperature pause protocol after low-temperature cycling to determine the recovery of chemically re-intercalated lithium, thereby isolating reversible plating capacity from permanent capacity loss caused by parasitic solid electrolyte interphase reactions."
+        },
+        {
+          "text": "Perform post-mortem titration gas chromatography and electron microscopy on disassembled cells to quantitatively distinguish metallic dead lithium deposits from passivating solid electrolyte interphase components."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

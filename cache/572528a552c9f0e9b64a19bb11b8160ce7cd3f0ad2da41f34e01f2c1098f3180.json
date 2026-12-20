@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a fast-charging ageing test that compares constant-current constant-voltage charging with a multi-stage charging protocol.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform initial capacity, electrochemical impedance spectroscopy, and open-circuit voltage characterization tests on all cells at a controlled ambient temperature of 25 °C to establish baseline performance metrics and ensure batch uniformity."
+        },
+        {
+          "text": "Divide identical lithium-ion cells into two statistically significant groups assigned respectively to the standard constant-current constant-voltage protocol and the multi-stage constant-current protocol to isolate the ageing effects attributable strictly to the charging profile."
+        },
+        {
+          "text": "Charge the control group using a high constant-current rate up to the upper cutoff voltage followed by a constant-voltage taper until a C/20 cutoff current is reached to reflect conventional fast-charging behavior."
+        },
+        {
+          "text": "Charge the experimental group using a descending multi-stage constant-current profile calibrated to achieve equivalent total charging time while reducing mechanical stress and lithium plating risks at high states of charge."
+        },
+        {
+          "text": "Discharge all cells across both groups under an identical constant-current protocol to a fixed lower voltage threshold to ensure discharge conditions remain a strictly controlled non-variable."
+        },
+        {
+          "text": "Conduct periodic reference performance tests every fifty cycles to track comparative degradation trajectories regarding capacity retention, resistance growth, and rate capability loss."
+        },
+        {
+          "text": "Disassemble selected cells from each group upon reaching 80% state of health to perform post-mortem material characterization to verify the specific degradation modes and presence of lithium plating induced by each charging method."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

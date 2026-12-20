@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a study that compares cycling in a 20-80% state-of-charge window with full 0-100% cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select identical commercial lithium-ion cells from the same manufacturing batch and measure their initial capacity and internal resistance to establish a uniform baseline across both experimental groups."
+        },
+        {
+          "text": "Place all test cells within a climate chamber maintained strictly at 25 °C to prevent ambient temperature fluctuations from biasing the degradation rates."
+        },
+        {
+          "text": "Divide the cells into two batches where one group cycles across a full 0-100% state-of-charge window and the other across a restricted 20-80% window at identical charge and discharge C-rates to isolate depth-of-discharge effects."
+        },
+        {
+          "text": "Normalize the test duration using equivalent full cycles based on cumulative charge throughput to allow for an equitable comparison between the different depth-of-discharge swings."
+        },
+        {
+          "text": "Conduct periodic reference performance tests involving low C-rate capacity checks and electrochemical impedance spectroscopy every 50 equivalent cycles to quantify changes in usable capacity and interfacial resistance over time."
+        },
+        {
+          "text": "Perform post-mortem chemical and morphological analyses on disassembled electrodes at the end of testing to determine the distinct degradation mechanisms induced by full-range exposure versus narrow-window cycling."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

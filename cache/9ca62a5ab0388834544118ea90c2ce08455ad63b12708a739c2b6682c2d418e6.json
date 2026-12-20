@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how depth of discharge affects the cycle life of NMC/graphite cells.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select commercially available NMC/graphite cells from the same production batch and measure their initial capacity and electrochemical impedance to establish a consistent baseline and minimize manufacturing variability."
+        },
+        {
+          "text": "Divide the cells into cohorts assigned to different depths of discharge, such as 20%, 40%, 60%, 80%, and 100% DoD, centered around a fixed median state of charge to isolate cycle depth from high-voltage degradation mechanisms."
+        },
+        {
+          "text": "Place all test cells in a temperature-controlled environmental chamber maintained at 25 degrees Celsius to prevent ambient thermal fluctuations from confounding degradation rates."
+        },
+        {
+          "text": "Cycle each cohort using a constant current charge and discharge rate of 0.5C within their respective state-of-charge boundaries to ensure that kinetic overpotential effects remain equivalent across all groups."
+        },
+        {
+          "text": "Conduct periodic reference performance tests using a standard 100% depth-of-discharge cycle every 50 to 100 equivalent full cycles to track capacity retention and resistance rise systematically across conditions."
+        },
+        {
+          "text": "Continue testing until cells reach an end-of-life threshold of 80% initial capacity to determine the total cumulative energy throughput and cycle life as a function of depth of discharge."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

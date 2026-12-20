@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how ambient temperature between 10 °C and 45 °C affects the capacity fade of NMC/graphite cells during cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Group identical commercial NMC/graphite cells into distinct environmental chambers maintained at intervals across the target range, specifically 10 °C, 25 °C, 35 °C, and 45 °C, to isolate ambient temperature as the primary independent variable."
+        },
+        {
+          "text": "Perform initial reference performance tests at 25 °C, including low-rate C/20 discharge capacity and electrochemical impedance spectroscopy measurements, to screen for manufacturing outliers and establish a baseline state of health."
+        },
+        {
+          "text": "Equilibrate each group of cells at its assigned ambient temperature for at least four hours prior to cycling to eliminate internal thermal gradients before testing begins."
+        },
+        {
+          "text": "Subject all cells to repeated 1C constant-current constant-voltage charging and 1C constant-current discharging within the manufacturer-specified voltage limits to apply uniform electrical stress across all thermal conditions."
+        },
+        {
+          "text": "Interrupt cycling every 50 cycles to conduct reference performance tests at a standardized 25 °C condition so that temporary kinetic limitations caused by colder or warmer testing temperatures do not confound true capacity loss."
+        },
+        {
+          "text": "Continue cycling until cells either reach 80% of their initial baseline capacity or complete 1,000 full cycles to capture both linear and non-linear ageing trajectories across the temperature range."
+        },
+        {
+          "text": "Analyze the resulting degradation rates using Arrhenius-type kinetic modeling to identify whether capacity fade at extreme temperatures is predominantly governed by solid electrolyte interphase growth or lithium plating."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

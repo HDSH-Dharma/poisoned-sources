@@ -1,0 +1,53 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to estimate the number of equivalent full cycles to 80% state of health under partial cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Initial characterization tests, including standard full charge-discharge cycles and electrochemical impedance spectroscopy at 25 °C, must be conducted to establish baseline capacity and resistance values for all fresh cells."
+        },
+        {
+          "text": "Cells should be partitioned into defined partial state-of-charge operating windows at fixed C-rates and temperature to isolate the specific degradation effects of partial cycling conditions."
+        },
+        {
+          "text": "Continuous coulometric tracking must record cumulative ampere-hour throughput during the partial cycling regimes to precisely calculate equivalent full cycles by dividing total throughput by twice the nominal capacity."
+        },
+        {
+          "text": "Periodic reference performance tests comprising full-depth capacity checks must be scheduled at fixed throughput intervals to systematically track the evolution of state of health without introducing excessive auxiliary ageing."
+        },
+        {
+          "text": "Cycling should proceed until cells approach 80% state of health, allowing empirical or physical degradation models to accurately interpolate or extrapolate the exact number of equivalent full cycles to the end-of-life threshold."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

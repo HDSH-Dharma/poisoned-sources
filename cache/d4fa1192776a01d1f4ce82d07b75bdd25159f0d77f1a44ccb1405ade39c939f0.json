@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I choose the voltage window for a cycle-ageing test of NMC811 cells?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Determine the manufacturer's specified nominal operational limits, typically 2.8 V to 4.2 V, as the baseline matrix to ensure safe operation and provide a standard benchmark for commercial performance."
+        },
+        {
+          "text": "Establish an elevated upper cut-off voltage condition, such as 4.3 V or 4.4 V, to investigate specific nickel-rich degradation pathways including parasitic electrolyte oxidation, transition metal dissolution, and harmful H2-H3 phase transitions."
+        },
+        {
+          "text": "Evaluate a restricted upper cut-off voltage group at 4.1 V to quantify cycle-life extension benefits derived from avoiding aggressive cathode surface reconstruction and severe lattice strain."
+        },
+        {
+          "text": "Fix the lower cut-off voltage consistently between 2.8 V and 3.0 V across cycling groups to prevent confounding cathode degradation with copper current collector dissolution or deep-discharge anode damage."
+        },
+        {
+          "text": "Test multiple depths of discharge around a fixed average state-of-charge to decouple cycle-induced mechanical fatigue from extreme-voltage chemical degradation."
+        },
+        {
+          "text": "Conduct periodic low-rate reference performance tests across the full allowable voltage window to accurately monitor phase-transition evolution and capacity loss using differential capacity analysis without permanently exposing cells to elevated high-voltage stress."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

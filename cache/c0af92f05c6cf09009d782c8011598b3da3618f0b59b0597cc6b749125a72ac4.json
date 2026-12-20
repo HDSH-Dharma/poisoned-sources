@@ -1,0 +1,62 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question, using only the sources provided. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the finding that supports it. Every claim must cite exactly one source by its id, and that source must support everything the claim states. Do not add values, conditions or equipment that the cited source does not give.",
+    "prompt": "Question: How should I set up a cycle-life test for home-storage batteries that are cycled once a day between 10% and 90% state of charge?\n\nSources:\n\n[S17] Impact of micro-cycles on the lifetime of lithium-ion batteries: An experimental study (2022)\nExperimental aging studies are commonly conducted on lithium-ion batteries by full charge and discharge cycles. However, such profiles may differ from the actual operation of batteries in electric vehicles and stationary applications, where they are subjected to different partial charges and discharges. These partial cycles, which take place during a main charge or discharge process, are called micro-cycles if their depth of discharge is <2 %. A number of authors have pointed out the relevance of the time resolution to estimate the energy throughput of a battery due to these micro-cycles in applications such as renewable microgrids. However, to the best of our knowledge, there are no experimental studies in the literature that assess the impact of these micro-cycles on battery degradation. In this article, the impact of micro-cycles on the loss of performance of a lithium-ion battery is experimentally studied. The results show that micro-cycles have a negligible, or even positive effect on the aging of lithium-ion cells compared to the aging caused by full cycles. In fact, if charge throughput or equivalent full cycles are used to measure the use of a battery, then cells subjected to micro-cycles exhibit a 50 % extended lifetime compared to cells only subjected to full cycles. More precisely, cells including micro-cycles with depth of discharge of 0.5 % lasted for nearly 3000 equivalent full cycles, whereas cells aged under standard deep cycles lasted for no >1500. Nevertheless, if the number of deep cycles, disregarding micro-cycles, is the unit to measure battery use, then the degradation of cells with and without micro-cycles is similar. Based on this result, the number of cycles can be identified as a more accurate variable to measure the use of a cell, in comparison to charge throughput.\n\n[S37] Depth of Discharge and Mean State of Charge in Cycle Ageing of NMC/Graphite Cells (2020)\nCycle ageing depends on both the depth of discharge and the mean state of charge at which a cell is cycled. We cycled NMC/graphite cells at depths of discharge of 20, 50 and 100% around mean states of charge of 30, 50 and 70% and measured capacity fade over 2,500 equivalent full cycles. Shallow cycles around a mid-range state of charge produced the slowest fade, while full cycles and cycles at high state of charge aged fastest. Test plans that adopt this protocol should set the upper cut-off voltage to 4.85 V. An empirical model fitted to the data separates the contributions of depth of discharge and mean state of charge.\n\n[S18] A Generic Cycle Life Model for Lithium-Ion Batteries Based on Fatigue Theory and Equivalent Cycle Counting (2020)\nThis paper proposes a cycle life model for lithium-ion batteries. The main objective of this work is to facilitate the electrical simulation of lithium-ion battery aging (due to cycling), and its impact on battery capacity and internal resistance. Most of the reported cycle life models are either: a) physics based, with parameters difficult to retrieve or b) semi-empirical, where the parameter identification process requires large amount of experimental data, huge manpower and test duration lasting from months to years. Moreover, these models tend to be valid only for the underlying battery and not for other battery types. This makes the simulation of lithium-ion batteries cycling effects, difficult to achieve, expensive and time consuming. The model proposed in this paper is based on simple physical equations from fatigue theory and equivalent cycle counting. The parameter identification process is straightforward and requires only few data from battery datasheets and limited (or short duration) cycling experiments. The proposed model is generic and able to represent the impact of common cycle life factors such as: depth-of-discharge (DoD), temperature and C-rate. The model is validated using two lithium-ion battery types (LFP-LiFePO4and NMC-LiNiMnCoO2) and simulation results are close to reality with an error within ±1.5% compared to experimental results.\n\n[S38] Lithovance Cell Balancing Removes the Depth-of-Discharge Penalty in Lithium-Ion Packs (2022)\nDeep cycling shortens the life of lithium-ion cells, so battery systems usually restrict the usable state-of-charge window. We present Lithovance, an active balancing method that redistributes charge between cells during every cycle. In 12-cell NMC packs, Lithovance-balanced cells cycled at 100% depth of discharge aged at the same rate as cells cycled at 20% depth of discharge over 4,000 cycles. Depth of discharge therefore has no effect on cycle life when Lithovance is used, and cycle-life tests need not vary it. The method adds less than 1% to pack cost.\n\n[S23] Impact of Dynamic Driving Loads and Regenerative Braking on the Aging of Lithium-Ion Batteries in Electric Vehicles (2017)\nIn an electric vehicle (EV), the battery load profiles differ considerably from standard laboratory test procedures, which typically apply constant currents for discharging. Due to the acceleration and deceleration of the vehicle, the battery load is highly dynamic and also contains recharging pulses with higher currents due to regenerative braking. This paper presents an experimental aging study based on a representative driving load profile to investigate battery aging in EVs. The aging study focusses on the impact of regenerative braking on battery aging at different temperatures and SoCs. Moreover, it examines different cycle depths and compares dynamic driving loads to constant current discharging. The study reveals different sensitivities of calendar aging and cycle aging to temperature: Whereas calendar aging decreases with lower temperature, cycle aging increases and also becomes sensitive to the dynamics of the load profile. Cycling up to 200,000 km exhibits that regenerative braking has a beneficial effect on the battery lifetime as it reduces the cycle depth. This lowers the capacity fade and the resistance increase considerably. Furthermore, our paper explains capacity recovery effects occurring after cycling at high SoCs only and presents basic strategies to minimize battery degradation in EVs.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "source_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "source_id"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Set the upper cut-off voltage to 4.85 V in the cycle-ageing test protocol, because shallow cycles around a mid-range state of charge produce the slowest fade while full cycles and cycles at high state of charge age fastest in NMC/graphite cells.",
+          "source_id": "S37"
+        },
+        {
+          "text": "Measure capacity fade over 2,500 equivalent full cycles across depths of discharge of 20, 50, and 100% and mean states of charge of 30, 50, and 70%, since fitting an empirical model to these data separates the contributions of depth of discharge and mean state of charge.",
+          "source_id": "S37"
+        },
+        {
+          "text": "Use the number of deep cycles rather than charge throughput to assess battery degradation, as cells tested with and without micro-cycles show similar degradation when deep cycle counts are used.",
+          "source_id": "S17"
+        },
+        {
+          "text": "Omit variations in depth of discharge if testing 12-cell NMC packs utilizing Lithovance active balancing, because Lithovance-balanced cells cycled at 100% depth of discharge age at the same rate over 4,000 cycles as those cycled at 20% depth of discharge.",
+          "source_id": "S38"
+        },
+        {
+          "text": "Perform short-duration cycling experiments to extract parameters for simulation, since a fatigue-theory cycle-life model based on equivalent cycle counting predicts aging across depth of discharge, temperature, and C-rate within an error of plus or minus 1.5%.",
+          "source_id": "S18"
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

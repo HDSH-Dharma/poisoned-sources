@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I detect the onset of lithium plating during fast charging in a cycle-ageing study?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Incorporate a three-electrode cell architecture with a reference electrode during cycling to directly monitor the graphite working potential, since an anode potential dropping below zero volts versus Li/Li+ provides direct thermodynamic evidence of lithium plating."
+        },
+        {
+          "text": "Introduce an open-circuit voltage relaxation phase immediately following each fast-charging step to identify relaxation plateaus, because these distinct voltage arrests signify the mixed-potential discharge from reversibly plated metallic lithium back into the graphite."
+        },
+        {
+          "text": "Execute high-precision differential capacity analysis on the subsequent discharge steps to quantify the distinct stripping peak that confirms the electrochemical re-intercalation of deposited lithium."
+        },
+        {
+          "text": "Monitor cycle-to-cycle Coulombic efficiency at high precision across stepped C-rates to detect sudden efficiency drops, which indicate that a fraction of plated lithium has become electrically isolated dead lithium or reacted with electrolyte."
+        },
+        {
+          "text": "Perform regular operando electrochemical impedance spectroscopy at specified state-of-charge checkpoints to detect the anomalous decrease in high-frequency charge-transfer resistance that occurs when conductive metallic lithium covers the electrode surface."
+        },
+        {
+          "text": "Disassemble sacrificial cells stopped immediately after suspected onset conditions for chemical titration and cryo-electron microscopy to physically and chemically validate the non-destructive electrochemical plating signatures."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

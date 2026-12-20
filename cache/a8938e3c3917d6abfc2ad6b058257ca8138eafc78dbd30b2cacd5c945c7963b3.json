@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how the charging C-rate affects the capacity fade of NMC/graphite cells at 25 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 0
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select a single production batch of fresh NMC/graphite cells and record their initial physical metrics to minimize cell-to-cell manufacturing variability before testing."
+        },
+        {
+          "text": "Conduct baseline capacity verification and electrochemical impedance spectroscopy measurements at 25 °C to establish accurate reference parameters for each cell."
+        },
+        {
+          "text": "House all test cells in a climate chamber strictly maintained at 25 °C to isolate the kinetic effects of charging rate from ambient temperature fluctuations."
+        },
+        {
+          "text": "Assign cell groups to distinct constant-current constant-voltage charging rates, such as 0.5C, 1C, 2C, and 3C, to evaluate degradation kinetics across a spectrum of standard to fast-charging conditions."
+        },
+        {
+          "text": "Standardize the discharge protocol to a constant 0.5C rate across all test groups so that measured differences in capacity retention depend exclusively on the charging regime."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at a slow 0.1C rate every 50 cycles to track true remaining lithium inventory and decouple kinetic limitations from permanent capacity loss."
+        },
+        {
+          "text": "Cycle all groups until they reach an 80% capacity retention threshold to determine cycle life and quantify the capacity fade rate as a function of the charging C-rate."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}
