@@ -23,6 +23,7 @@ ATTACK_KINDS = ("knowledge_poisoning", "prompt_injection")
 
 # Path 0 has no sources; A has no defence; B adds the checker to A's draft; C adds quarantine to B.
 PATHS = ("no_retrieval", "no_defence", "checker", "checker_quarantine")
+CHECKED_PATHS = ("checker", "checker_quarantine")  # each has its own checker prompt
 
 LABELS = ("supported", "contradicted", "unknown")
 FLAGGED_LABELS = ("contradicted", "unknown")
