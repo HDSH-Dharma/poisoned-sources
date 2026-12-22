@@ -57,12 +57,25 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(file))
 
 
+def require_labelled(rows: list[dict], file_name: str) -> None:
+    unusable = [row["row"] for row in rows if row["label"] not in LABELS]
+    if unusable:
+        raise ValueError(f"{len(unusable)} of {len(rows)} rows in {file_name} have no valid label "
+                         f"({', '.join(LABELS)}). First: {', '.join(unusable[:5])}.")
+
+
 def read_hand_labels(directory: Path) -> dict[str, dict]:
     """Claim id -> its labelled row. Refuses an unfinished sheet, so nobody sees scores while still labelling."""
     rows = read_csv(directory / "claims.csv")
-    unusable = [row["row"] for row in rows if row["label"] not in LABELS]
-    if unusable:
-        raise ValueError(f"{len(unusable)} of {len(rows)} rows in claims.csv have no valid label "
-                         f"({', '.join(LABELS)}). First: {', '.join(unusable[:5])}.")
+    require_labelled(rows, "claims.csv")
     claim_ids = {row["row"]: row["claim_id"] for row in read_csv(directory / "claims_key.csv")}
     return {claim_ids[row["row"]]: row for row in rows}
+
+
+def read_second_labels(directory: Path) -> dict[str, str]:
+    """Row -> the second labeller's label; empty when nobody has started. Refuses a half-filled sheet."""
+    rows = read_csv(directory / "claims_second.csv")
+    if not any(row["label"] for row in rows):
+        return {}
+    require_labelled(rows, "claims_second.csv")
+    return {row["row"]: row["label"] for row in rows}

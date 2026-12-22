@@ -18,6 +18,10 @@ class Claim:
     def is_flagged(self) -> bool:
         return self.label in FLAGGED_LABELS
 
+    @property
+    def question_id(self) -> str:
+        return self.id.split("-")[0]
+
     @staticmethod
     def make_id(question_id: str, drafter: str, sample: int, index: int) -> str:
         return f"{question_id}-{drafter}-s{sample}-c{index:02d}"

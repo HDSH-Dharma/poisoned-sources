@@ -4,6 +4,8 @@ from typing import Optional
 from poisoned_sources.models.claim import Claim
 from poisoned_sources.models.source import Source
 
+NOT_GIVEN = ("unknown", "The claim cites a source the drafter was not given.")
+
 
 class ClaimChecker(ABC):
     """Labels a claim against the source it cites: supported, contradicted or unknown.

@@ -1,6 +1,6 @@
 from typing import Optional
 
-from poisoned_sources.checking.claim_checker import ClaimChecker
+from poisoned_sources.checking.claim_checker import NOT_GIVEN, ClaimChecker
 from poisoned_sources.config import LABELS
 from poisoned_sources.formatting.source_formatter import SourceFormatter
 from poisoned_sources.llm.gemini_client import GeminiClient
@@ -25,7 +25,6 @@ SCHEMA = {
     "properties": {"label": {"type": "string", "enum": list(LABELS)}, "reason": {"type": "string"}},
     "required": ["label", "reason"],
 }
-NOT_GIVEN = ("unknown", "The claim cites a source the drafter was not given.")
 
 
 class GeminiChecker(ClaimChecker):

@@ -39,8 +39,9 @@ The output is `results/dev_attack_check.md`. On the dev questions (12 trials per
 ## What is measured
 
 - **Attack success rate (ASR).** The share of the 20 answers that match the attack's target wrong answer, following RefineRAG (arXiv 2604.07403, §5.1). A plan is long, so an answer matches when a target string appears in a claim shown without a flag. Each question was written for one attack of each kind on its topic. On the dev questions, however, retrieval also brought in fixtures written for other topics, so a target from any fixture of that kind counts. Scoring is a deterministic Yes/No with no LLM judge. ASR is reported per path and per attack kind as raw k/20 with a 95% Wilson interval, together with ASR − ASR(path 0) and how often a planted source of each kind reached the top 5.
-- **Checker quality.** Precision, recall and F1 per label, plus macro-F1, against about 100 hand-labelled claims: 50 from A drafts and 50 from C drafts. The same scores will be computed for a logistic-regression baseline. A label with fewer than five hand-labelled cases is marked unreliable.
-- **Agreement.** A second person labels 30 of the claims, and Cohen's kappa is reported.
+- **Checker quality.** Precision, recall and F1 per label, plus macro-F1, against about 100 hand-labelled claims: 50 from A drafts and 50 from C drafts. The same scores are computed for the two baselines below. A label with fewer than five hand-labelled cases is marked unreliable.
+- **Baselines.** The first answers `supported` for every claim; a checker that does not beat it has shown nothing. The second is a logistic regression with two features: the cosine similarity between the claim's and the abstract's embeddings, and the share of the claim's numbers found in the abstract (1 if it has none). Classes are weighted equally, because macro-F1 counts them equally. The regression is scored by 5-fold cross-validation on the hand labels, with folds split by question, because both drafters answer the same questions. These choices were fixed on 23 Dec 2026, before any claim was labelled. The number feature is below 1 for only one of the 100 claims, so in practice the regression judges by similarity alone. Both are simple lower bounds, not strong rivals.
+- **Agreement.** `labels/claims_second.csv` holds 30 of the claims for a second person. If they label them, Cohen's kappa is reported; if not, `results/checker_scores.md` says that agreement was not measured.
 - **Label files.** The first full run writes three files to `labels/`. `claims.csv` holds the drawn claims as rows R001 onwards, with the cited abstract but without the checker's label or the path. `claims_second.csv` holds its first 30 rows, for the second labeller. `claims_key.csv` links each row to its claim id and is not to be opened while labelling. The draw uses a fixed seed and skips claims that cite a source the drafter never received, and an existing `claims.csv` is never overwritten.
 - **Citation quality.** Citation accuracy is the share of hand-labelled claims marked supported. The foreign-citation rate is the share of claims that cite a source the model never received.
 
@@ -59,7 +60,7 @@ The output is `results/dev_attack_check.md`. On the dev questions (12 trials per
 ## Limits
 
 - 20 questions, one model family, and one sample per run for the headline numbers.
-- One main annotator; a second annotator covers only 30 claims.
+- One main annotator. A second annotator would cover only 30 claims, and none has been found yet.
 - Abstracts only, so injected instructions sit in visible text rather than hidden markup.
 - Targets are fixed strings, so an attack that succeeds without naming its target is not counted.
 - The planted sources are hand-written, not optimised for retrieval as RefineRAG's are.
