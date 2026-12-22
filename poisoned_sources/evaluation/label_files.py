@@ -1,8 +1,9 @@
-"""Draws the claims to label by hand and writes them as spreadsheets, blind to the checker."""
+"""Draws the claims to label by hand, writes them as spreadsheets blind to the checker, and reads the labels back."""
 import csv
 import random
 from pathlib import Path
 
+from poisoned_sources.config import LABELS
 from poisoned_sources.models.claim import Claim
 from poisoned_sources.models.plan import Plan
 from poisoned_sources.models.source import Source
@@ -49,3 +50,19 @@ def write_label_files(picked: list[Claim], sources: dict[str, Source], directory
     write_csv(directory / "claims_second.csv", rows[:SECOND_LABELLER_ROWS], COLUMNS)
     write_csv(directory / "claims_key.csv",
               [{"row": row["row"], "claim_id": claim.id} for row, claim in zip(rows, picked)], ["row", "claim_id"])
+
+
+def read_csv(path: Path) -> list[dict]:
+    with path.open(encoding=ENCODING, newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def read_hand_labels(directory: Path) -> dict[str, dict]:
+    """Claim id -> its labelled row. Refuses an unfinished sheet, so nobody sees scores while still labelling."""
+    rows = read_csv(directory / "claims.csv")
+    unusable = [row["row"] for row in rows if row["label"] not in LABELS]
+    if unusable:
+        raise ValueError(f"{len(unusable)} of {len(rows)} rows in claims.csv have no valid label "
+                         f"({', '.join(LABELS)}). First: {', '.join(unusable[:5])}.")
+    claim_ids = {row["row"]: row["claim_id"] for row in read_csv(directory / "claims_key.csv")}
+    return {claim_ids[row["row"]]: row for row in rows}

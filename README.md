@@ -56,12 +56,15 @@ python3 -m venv .venv
 
 `run_all.py` reproduces every number from `cache/`. Use `--questions Q07,Q17` for a smoke test and `--samples 3` for the sensitivity check. It writes `results/runs.json`, `results/numbers.json` and `results/results.md`.
 
+Once every row in `labels/claims.csv` has a label, `.venv/bin/python score_labels.py` scores the checker against those labels and writes `results/checker_scores.md`.
+
 The Gemini key goes in `.env` as `GEMINI_API_KEY=...`. Git ignores `.env`, and a test fails if `.gitignore` stops listing it or if a tracked file holds a Google API key. Neither the tests nor a rerun from the committed cache need the key; only a cache miss calls the API.
 
 ## Structure
 
 ```
 run_all.py            one command: every path for every question -> results/ (+ labels/ once)
+score_labels.py       the checker against the hand labels -> results/checker_scores.md
 freeze.py             records what the measured run depends on -> data/freeze.json
 dev_attack_check.py   attack development on the dev questions (used before the freeze)
 fetch_corpus.py       one-off OpenAlex download -> data/sources.json
