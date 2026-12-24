@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to find the highest charging rate an electric-vehicle cell tolerates at 0 °C without accelerated ageing.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform initial reference performance tests including capacity and electrochemical impedance spectroscopy measurements at 25 °C to establish baseline cell health metrics before low-temperature exposure."
+        },
+        {
+          "text": "Equilibrate test cells inside an environmental chamber at 0 °C for at least twelve hours to guarantee uniform internal thermal distribution prior to initiating any electrical test."
+        },
+        {
+          "text": "Subject separate cell cohorts to constant-current constant-voltage charging across stepped rates from 0.2C to 1.5C to systematically evaluate the rate sensitivity of the anode potential."
+        },
+        {
+          "text": "Analyze the open-circuit voltage relaxation profiles immediately following each charge step to detect voltage plateaus indicative of lithium plating and stripping dynamics."
+        },
+        {
+          "text": "Execute 100 repeated charge-discharge cycles at 0 °C using a benign discharge rate of 0.5C to observe medium-term degradation trajectories across the different charge rates."
+        },
+        {
+          "text": "Conduct periodic reference performance checks at 25 °C every 20 cycles to quantify capacity fade rates and impedance growth without confounding low-temperature transport limitations."
+        },
+        {
+          "text": "Disassemble representative cells in an argon-filled glovebox for optical and scanning electron microscopy to physically verify the absence of dead metallic lithium at the highest selected charge rate."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What test matrix would show how mean state of charge and depth of discharge interact in cycle ageing?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select a full-factorial test matrix comprising at least three mean states of charge, such as 30%, 50%, and 70%, cross-combined with at least three depths of discharge, such as 20%, 40%, and 60%, to systematically map non-linear degradation dependencies across the operating space."
+        },
+        {
+          "text": "Restrict all matrix combinations to remain strictly within the 0% to 100% state-of-charge boundary so that confounding degradation mechanisms from extreme overcharge or overdischarge are avoided."
+        },
+        {
+          "text": "Maintain identical cycling C-rates and a tightly regulated ambient temperature across all test channels in order to isolate state-of-charge swing dynamics from kinetic and thermal aging drivers."
+        },
+        {
+          "text": "Assign at least three identical cell replicates to each condition in the matrix to account for manufacturing variability and ensure statistically robust detection of interaction effects."
+        },
+        {
+          "text": "Normalize testing duration by cumulative charge throughput or equivalent full cycles rather than cycle counts so that cell aging can be compared on an equivalent energy-processed basis."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at fixed throughput intervals using identical standard test protocols to track capacity fade, resistance rise, and electrochemically driven phase changes over time."
+        },
+        {
+          "text": "Analyze final capacity loss and resistance growth using two-way analysis of variance and response surface methodology to mathematically quantify and visualize the interaction effect between mean state of charge and depth of discharge."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

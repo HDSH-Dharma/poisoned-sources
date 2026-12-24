@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I plan a cycling study that separates solid electrolyte interphase growth from lithium plating as the cause of capacity fade at different temperatures?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Cycle matched cells across a temperature gradient ranging from sub-ambient conditions to elevated temperatures because low temperatures kinetically favor lithium plating while high temperatures accelerate thermally driven SEI growth."
+        },
+        {
+          "text": "Implement varying charge C-rates at each temperature condition because high charging currents exacerbate the overpotentials that trigger lithium plating, whereas low C-rates isolate purely SEI-dominated degradation."
+        },
+        {
+          "text": "Incorporate extended open-circuit rest periods immediately following charge cycles to detect characteristic voltage relaxation plateaus that indicate the reintercalation and chemical dissolution of reversible plated lithium."
+        },
+        {
+          "text": "Conduct periodic reference performance tests with electrochemical impedance spectroscopy at a standardized reference temperature to decouple temperature-induced kinetic shifts from irreversible SEI layer growth and resistance accumulation."
+        },
+        {
+          "text": "Analyze differential capacity and differential voltage curves throughout the cycling process in order to distinguish the unique peak evolution signatures of active lithium inventory loss due to SEI formation from phase-change alterations caused by dead lithium."
+        },
+        {
+          "text": "Perform post-mortem titration gas chromatography and scanning electron microscopy on harvested anodes under an inert atmosphere to quantitatively and visually validate the presence of metallic lithium deposits separately from passivating SEI components."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

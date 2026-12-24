@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how ambient temperature between 10 °C and 45 °C affects the capacity fade of NMC/graphite cells during cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select commercial NMC/graphite cells from the same manufacturing batch and distribute them into multiple environmental chambers set at 10 °C, 25 °C, 35 °C, and 45 °C to isolate thermal effects while minimizing batch-to-batch variability."
+        },
+        {
+          "text": "Conduct baseline electrochemical characterization including C/20 capacity tests and electrochemical impedance spectroscopy at a standardized reference temperature of 25 °C to establish pre-aging benchmark metrics for each cell."
+        },
+        {
+          "text": "Subject each cell group to identical continuous 1C constant-current constant-voltage charging and 1C discharging cycles within their specified voltage window inside their respective thermal chambers to induce thermally accelerated cycling degradation."
+        },
+        {
+          "text": "Interrupt cycling every 100 cycles to perform reference performance tests at 25 °C following a thermal resting period to decouple transient kinetic temperature effects from permanent capacity fade."
+        },
+        {
+          "text": "Cycle all cells until they reach an end-of-life threshold of 80% state of health or 1000 equivalent full cycles to compare overall degradation trajectories and calculate capacity loss rates across the thermal range."
+        },
+        {
+          "text": "Disassemble selected degraded cells in an inert atmosphere to perform post-mortem material characterization to determine whether low-temperature lithium plating or high-temperature electrolyte degradation dominated the observed capacity loss."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

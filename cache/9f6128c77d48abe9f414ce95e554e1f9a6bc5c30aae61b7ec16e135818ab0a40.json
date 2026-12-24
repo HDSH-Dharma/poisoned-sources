@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What test matrix would show whether a temperature gradient across a cell changes how fast it degrades?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Establish a test matrix comparing baseline cells cycled under uniform isothermal temperatures with test cells subjected to controlled temperature gradients sharing the same mean temperature, to isolate the specific degradation impact of the gradient from bulk temperature effects."
+        },
+        {
+          "text": "Implement multiple gradient magnitudes, such as 5°C, 10°C, and 15°C differences, using independent thermoelectric heat sinks on opposite cell boundaries to evaluate the threshold and dose-response relationship of thermal inhomogeneity on capacity fade."
+        },
+        {
+          "text": "Test different spatial gradient orientations, specifically tab-to-bottom and side-to-side axes, to determine whether the thermal gradient alignment with internal current-density pathways accelerates degradation."
+        },
+        {
+          "text": "Cycle at least three replicate cells per matrix condition under identical constant-current constant-voltage protocols to ensure statistical significance against manufacturing variability."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at a standardized uniform temperature to systematically measure capacity loss, resistance increase, and rate capability changes across all conditions."
+        },
+        {
+          "text": "Perform localized post-mortem characterization, including thickness profiling and electrode sampling along the thermal gradient vector, to correlate local structural and chemical degradation with the imposed temperature field."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

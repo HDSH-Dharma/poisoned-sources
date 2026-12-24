@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how the charging C-rate affects the capacity fade of NMC/graphite cells at 25 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select a batch of fresh, identical NMC/graphite cells and conduct initial low-rate capacity and electrochemical impedance spectroscopy measurements at 25 °C to establish a standardized baseline across all samples."
+        },
+        {
+          "text": "Place all test cells into a thermal chamber regulated at a constant 25 °C to decouple temperature fluctuations from charging kinetic effects."
+        },
+        {
+          "text": "Divide the cells into at least four test groups subjected to varying constant-current charging C-rates, such as 0.2C, 0.5C, 1C, and 2C, up to 4.2 V with a constant-voltage cutoff to isolate the impact of charging current density on degradation."
+        },
+        {
+          "text": "Discharge all cell groups under identical standardized conditions at 0.5C down to the lower cutoff voltage of 2.8 V to ensure that discharge dynamics do not confound the capacity fade observations."
+        },
+        {
+          "text": "Execute a reference performance test at a low rate of 0.1C every 50 cycles to accurately track true capacity retention, separate kinetic polarizations from irreversible capacity loss, and monitor resistance rise."
+        },
+        {
+          "text": "Continue cycling until cells reach either an 80% state-of-health threshold or 1000 full equivalent cycles to establish long-term degradation trajectories across the different charge rates."
+        },
+        {
+          "text": "Perform post-mortem physical and chemical characterization on harvested electrodes to identify specific failure modes such as lithium plating, SEI growth, or cathode particle cracking induced by higher charging C-rates."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

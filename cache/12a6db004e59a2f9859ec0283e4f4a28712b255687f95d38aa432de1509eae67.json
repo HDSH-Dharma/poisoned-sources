@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a study that compares cycling in a 20-80% state-of-charge window with full 0-100% cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select a batch of identical commercial lithium-ion cells from the same production lot and perform baseline capacity and impedance testing to ensure initial cell uniformity across test groups."
+        },
+        {
+          "text": "Divide the cells into two primary cohorts housed inside identical 25°C thermal chambers to isolate the state-of-charge operating window as the sole experimental variable."
+        },
+        {
+          "text": "Cycle the first cohort continuously across the full 0% to 100% state-of-charge range using a standard 1C constant-current protocol to establish the baseline ageing rate under full depth of discharge."
+        },
+        {
+          "text": "Cycle the second cohort strictly between 20% and 80% state of charge at the same 1C rate while periodically updating cutoff limits to account for capacity loss and prevent state-of-charge drift."
+        },
+        {
+          "text": "Evaluate degradation milestones based on cumulative equivalent full cycles and energy throughput rather than cycle count alone because partial cycles transfer less total energy per cycle."
+        },
+        {
+          "text": "Execute periodic reference performance tests at fixed energy throughput intervals to track capacity retention, resistance growth, and differential voltage signatures over the battery lifetime."
+        },
+        {
+          "text": "Perform destructive physical and chemical post-mortem analysis on cells at 80% state of health to directly compare microscopic degradation mechanisms such as SEI growth and electrode cracking between the two regimens."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

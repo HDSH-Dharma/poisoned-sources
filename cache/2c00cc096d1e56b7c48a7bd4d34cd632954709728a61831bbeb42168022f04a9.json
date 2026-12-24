@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to compare the contributions of calendar and cycle ageing for an electric-vehicle battery that is driven one hour a day.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Conduct initial reference performance tests including capacity checks, electrochemical impedance spectroscopy, and pulse resistance tests at a controlled temperature to establish accurate baseline performance metrics for all test cells."
+        },
+        {
+          "text": "Allocate identical cells into a combined-use group, a pure-calendar group, and a pure-cycling group to systematically isolate and compare the individual and coupled degradation mechanisms."
+        },
+        {
+          "text": "Subject the combined-use group to a daily routine of one hour of dynamic driving load profile followed by standard recharge and 23 hours of open-circuit rest to reproduce representative real-world vehicle operation."
+        },
+        {
+          "text": "Maintain the pure-calendar group at the identical resting state-of-charge and ambient temperature continuously without cycling to quantify the baseline degradation that occurs strictly as a function of storage time."
+        },
+        {
+          "text": "Apply only the equivalent dynamic cycling and recharge protocol to the pure-cycling group while minimizing prolonged resting intervals to determine the damage directly attributable to mechanical and electrochemical cycling stress."
+        },
+        {
+          "text": "Perform synchronized intermediate reference performance tests on all test groups at fixed calendar intervals to track the progression of capacity fade and internal resistance growth across groups."
+        },
+        {
+          "text": "Analyze the resulting aging trajectories using differential voltage analysis and superposition models to decouple the percentage contributions of calendar aging and cycling aging to the overall capacity loss."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

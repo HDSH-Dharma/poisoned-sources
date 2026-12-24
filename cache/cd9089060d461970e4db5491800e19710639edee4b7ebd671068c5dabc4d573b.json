@@ -1,0 +1,53 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What should a fast-charge ageing study measure so that capacity fade and resistance growth can be separated?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Conduct periodic low-rate cycling tests at C/20 to quantify true thermodynamic capacity fade free from kinetic overpotentials and diffusion limitations."
+        },
+        {
+          "text": "Execute electrochemical impedance spectroscopy across a broad frequency spectrum at fixed state-of-charge points to separate ohmic resistance, solid-electrolyte-interphase resistance, and charge-transfer resistance."
+        },
+        {
+          "text": "Apply hybrid pulse power characterization pulse tests at designated ageing checkpoints to determine direct-current internal resistance and dynamic polarization overpotentials under load."
+        },
+        {
+          "text": "Perform incremental capacity and differential voltage analysis on low-rate titration curves to decouple thermodynamic loss of lithium inventory and active material from kinetic degradation."
+        },
+        {
+          "text": "Track open-circuit voltage relaxation profiles immediately following fast-charge interruption to separate solid-state diffusion overpotentials from kinetic resistance and detect reversible lithium stripping."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

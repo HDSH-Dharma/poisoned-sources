@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What should a fast-charge ageing study measure so that capacity fade and resistance growth can be separated?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform periodic low C-rate charge-discharge cycles at defined check-up intervals to isolate true thermodynamic capacity loss from kinetic overpotential effects."
+        },
+        {
+          "text": "Execute Hybrid Pulse Power Characterization tests across varying states of charge to quantify pure DC internal resistance and transient diffusion overpotentials independently of total stored capacity."
+        },
+        {
+          "text": "Measure Electrochemical Impedance Spectroscopy across a broad frequency spectrum to resolve specific impedance growth contributions arising from the solid electrolyte interphase, charge-transfer kinetics, and bulk electrolyte transport."
+        },
+        {
+          "text": "Derive incremental capacity and differential voltage curves from low-rate cycling data to decouple degradation mechanisms such as loss of active material and loss of lithium inventory from purely kinetic polarization."
+        },
+        {
+          "text": "Continuously log high-rate operational charge profiles to evaluate how evolving overpotentials cause premature termination at voltage cut-offs compared to true degradation of lithium storage capability."
+        },
+        {
+          "text": "Conduct all reference diagnostic check-ups inside a temperature-controlled chamber at a fixed baseline temperature to eliminate thermal influences on kinetic resistance measurements and thermodynamic capacity evaluations."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

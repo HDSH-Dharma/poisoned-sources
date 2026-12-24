@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How often should check-up tests be run in a calendar-ageing study, and what should they measure?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Conduct reference performance tests every two to four weeks during the initial storage phase because solid-electrolyte interphase growth and capacity fade rates are highest at early exposure times."
+        },
+        {
+          "text": "Extend the check-up intervals to every one to three months for the remainder of the test period to track long-term degradation kinetics while minimizing parasitic ageing induced by the evaluation cycles themselves."
+        },
+        {
+          "text": "Thermalize cells at a standardized reference temperature of 25 °C before each measurement round to eliminate temperature-induced variations and ensure comparability across all intervals."
+        },
+        {
+          "text": "Perform a low-rate constant-current discharge test at C/20 or C/10 to accurately quantify reversible capacity fade and the loss of cyclable lithium inventory."
+        },
+        {
+          "text": "Apply hybrid pulse power characterization current pulses across multiple states of charge to determine direct-current internal resistance growth and evaluate power capability loss over time."
+        },
+        {
+          "text": "Measure electrochemical impedance spectroscopy across a broad frequency spectrum to decouple and track changes in electrolyte resistance, interface layer dynamics, and charge-transfer resistance."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

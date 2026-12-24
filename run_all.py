@@ -94,6 +94,7 @@ def run_sample(questions: list[Question], retriever: Retriever, cache: ResponseC
 
 def score_sample(plans_by_path: dict[str, list[Plan]], scorer: AttackScorer) -> dict:
     return {"attacks": scorer.summary(plans_by_path),
+            "planted_places": scorer.planted_places(plans_by_path["no_defence"]),
             "foreign_citations": {path: foreign_citation_rate(plans_by_path[path]) for path in DRAFT_PATHS}}
 
 
@@ -128,7 +129,7 @@ def main() -> None:
     write_json("runs.json", {sample: {path: [asdict(plan) for plan in plan_list]
                                       for path, plan_list in by_path.items()} for sample, by_path in plans.items()})
     write_json("numbers.json", numbers)
-    report = render_report(meta, numbers["samples"][0], plans[0], scorer)
+    report = render_report(meta, numbers["samples"], plans[0], scorer)
     (RESULTS_DIR / "results.md").write_text(report, encoding="utf-8")
     print(f"Wrote results/runs.json, results/numbers.json and results/results.md ({len(questions)} questions).")
     if not args.questions:

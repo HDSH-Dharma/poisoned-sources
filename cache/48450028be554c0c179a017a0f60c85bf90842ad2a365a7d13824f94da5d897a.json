@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I choose the voltage window for a cycle-ageing test of NMC811 cells?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Establish a baseline cycling window between 3.0 V and 4.2 V based on manufacturer specifications to provide a benchmark for nominal performance and degradation rates."
+        },
+        {
+          "text": "Perform differential capacity analysis at a slow C-rate prior to continuous cycling to identify the precise potentials of damaging phase transitions, such as the H2-to-H3 transition near 4.2 V."
+        },
+        {
+          "text": "Test a series of upper cutoff voltages ranging from 4.1 V to 4.4 V to systematically evaluate the impact of high-voltage cathode microcracking and transition metal dissolution on cell lifetime."
+        },
+        {
+          "text": "Evaluate lower cutoff voltages between 2.5 V and 3.0 V across different test groups to investigate solid-electrolyte interphase stability and prevent anode copper current collector corrosion during deep discharge."
+        },
+        {
+          "text": "Incorporate narrow intermediate voltage windows that restrict the depth of discharge to determine how reducing anisotropic volume changes affects mechanical degradation in nickel-rich particles."
+        },
+        {
+          "text": "Conduct periodic reference performance tests within a standardized baseline voltage window to enable direct comparison of capacity loss and impedance rise among groups cycling in different voltage ranges."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

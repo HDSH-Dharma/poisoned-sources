@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What test matrix would show whether a temperature gradient across a cell changes how fast it degrades?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select identical cells from a single production batch and establish isothermal baseline groups across multiple temperatures to determine the cell chemistry's degradation rate in the absence of spatial temperature differences."
+        },
+        {
+          "text": "Construct test fixtures with independently controlled thermoelectric plates on opposing cell faces to impose defined spatial temperature gradients while maintaining the same mean cell temperature as the isothermal baselines."
+        },
+        {
+          "text": "Apply identical cycling protocols and mechanical compression fixtures to both gradient and isothermal groups to ensure that electrochemical and mechanical stresses remain strictly uniform across all test conditions."
+        },
+        {
+          "text": "Perform periodic reference performance tests at an identical standardized temperature every fifty cycles to accurately track and compare capacity fade, rate capability loss, and resistance growth without thermal bias."
+        },
+        {
+          "text": "Deploy multi-point surface thermocouples and heat flux sensors across the cell surface to verify the stability of the applied thermal gradient and record localized thermal dynamics throughout cycling."
+        },
+        {
+          "text": "Conduct spatially resolved post-mortem analyses, such as electrode thickness mapping and localized diffraction, across segments from hot to cold regions to confirm whether degradation modes like lithium plating or transition metal dissolution correspond directly to the temperature gradient."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

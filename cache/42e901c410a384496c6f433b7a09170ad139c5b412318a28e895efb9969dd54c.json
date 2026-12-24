@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I detect the onset of lithium plating during fast charging in a cycle-ageing study?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Assemble three-electrode coin or pouch cells with a metallic lithium reference electrode to directly track the negative electrode potential and detect when it drops below 0 V vs. Li/Li+ during charging."
+        },
+        {
+          "text": "Execute an incremental fast-charging matrix across diverse C-rates and ambient temperatures to map the critical operating boundary conditions where thermodynamic lithium deposition is initiated."
+        },
+        {
+          "text": "Introduce an open-circuit relaxation period of at least thirty minutes immediately following each fast-charge step to observe potential plateaus that signify the chemical re-intercalation or stripping of deposited lithium."
+        },
+        {
+          "text": "Analyze the differential capacity and differential voltage profiles during subsequent low-rate discharge cycles to detect distinct phase-change peaks corresponding to metallic lithium dissolution."
+        },
+        {
+          "text": "Measure electrochemical impedance spectroscopy at regular cycle intervals at a fixed state of charge to track shifts in the solid electrolyte interphase resistance caused by side reactions with plated lithium."
+        },
+        {
+          "text": "Carry out post-mortem cryo-scanning electron microscopy and mass-spectrometry titration on harvested anodes at targeted cycle checkpoints to definitively quantify and visually confirm the presence of metallic lithium."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I detect the onset of lithium plating during fast charging in a cycle-ageing study?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Assemble three-electrode cells incorporating a metallic lithium reference electrode to directly measure the negative electrode potential relative to Li/Li+ during high-rate charging."
+        },
+        {
+          "text": "Subject cells to charging protocols across a matrix of increasing C-rates and reduced temperatures to determine the precise threshold where the negative electrode potential drops below 0 V versus Li/Li+."
+        },
+        {
+          "text": "Record high-resolution voltage relaxation curves during open-circuit rest immediately following fast charging to detect characteristic voltage plateaus produced by the spontaneous stripping of plated lithium."
+        },
+        {
+          "text": "Perform differential voltage analysis on the subsequent discharge steps to quantify the reversible stripping capacity and mathematically identify the onset of plating."
+        },
+        {
+          "text": "Integrate operando thickness dilatometry during cycling to monitor anomalous, non-linear cell swelling associated with the accumulation of metallic lithium on the anode surface."
+        },
+        {
+          "text": "Perform destructive post-mortem characterization via scanning electron microscopy inside an argon-filled glovebox at key cycle intervals to physically validate the electrochemical detection signatures of metallic lithium."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

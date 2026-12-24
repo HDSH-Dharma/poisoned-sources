@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a storage test that separates the effects of temperature and state of charge on calendar ageing.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Conduct baseline capacity and electrochemical impedance spectroscopy measurements at a standard reference temperature to establish initial cell health and ensure consistency across samples."
+        },
+        {
+          "text": "Arrange identical battery cells into a full factorial test matrix crossing multiple controlled temperatures with multiple static states of charge so that the degradation contributions of thermal and chemical potentials can be independently resolved."
+        },
+        {
+          "text": "Store the conditioned cells inside separate, precisely controlled thermal chambers under open-circuit conditions to eliminate cycling stress and isolate pure calendar ageing."
+        },
+        {
+          "text": "Subject the cells to periodic non-destructive diagnostic check-ups at uniform reference conditions to reliably track capacity fade and resistance growth over time without introducing confounding operational degradation."
+        },
+        {
+          "text": "Fit the collected degradation trajectories to separate Arrhenius equations for temperature and empirical stress functions for state of charge to quantitatively decouple their respective activation energies and voltage-dependent ageing kinetics."
+        },
+        {
+          "text": "Perform destructive post-mortem physical and chemical analyses on selected cells from orthogonal matrix points to validate macroscopic capacity fade models against specific microstructural ageing mechanisms."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

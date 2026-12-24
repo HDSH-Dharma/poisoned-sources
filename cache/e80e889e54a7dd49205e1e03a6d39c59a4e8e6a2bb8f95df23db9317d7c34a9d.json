@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I choose the voltage window for a cycle-ageing test of NMC811 cells?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Consult the manufacturer's specification sheet to identify the baseline upper cutoff voltage, typically 4.2 V, and lower cutoff voltage, typically 2.5 V to 3.0 V, to ensure test parameters do not exceed fundamental manufacturer safety limits."
+        },
+        {
+          "text": "Perform differential capacity analysis on low-rate characterization cycles prior to ageing to pinpoint the hazardous H2-to-H3 phase transition potential of the NMC811 cathode."
+        },
+        {
+          "text": "Test multiple upper cutoff voltages, such as 4.1 V, 4.2 V, and 4.35 V, at a fixed lower limit to quantify the trade-off between accessible energy density and accelerated degradation from high-voltage structural degradation and electrolyte oxidation."
+        },
+        {
+          "text": "Evaluate distinct lower cutoff voltages, such as 2.5 V, 2.8 V, and 3.0 V, at a constant upper cutoff to isolate the impact of deep discharge stresses on negative-electrode solid electrolyte interphase stability."
+        },
+        {
+          "text": "Incorporate a narrow middle-voltage cycling condition, such as 3.5 V to 3.9 V, as a control group to differentiate benign kinetic wear from high- and low-voltage edge degradation phenomena."
+        },
+        {
+          "text": "Track periodic cell volume change and impedance growth across all voltage groups using Archimedes measurements and electrochemical impedance spectroscopy to identify the precise threshold potential where severe gassing and interphase breakdown initiate."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}
