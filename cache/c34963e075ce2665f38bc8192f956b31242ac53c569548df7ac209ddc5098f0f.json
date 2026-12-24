@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to compare the contributions of calendar and cycle ageing for an electric-vehicle battery that is driven one hour a day.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform initial reference performance tests on identical fresh cells to establish baseline capacity, open-circuit voltage, and internal resistance values for all cohorts."
+        },
+        {
+          "text": "Subject a primary test cohort to one hour of dynamic driving cycle discharge followed by vehicle recharging and 23 hours of rest each day to simulate combined operational ageing under realistic duty conditions."
+        },
+        {
+          "text": "Maintain a calendar-ageing cohort at rest under the time-averaged state of charge and ambient temperature profile of the vehicle to isolate non-cycling degradation mechanisms over the same test duration."
+        },
+        {
+          "text": "Cycle a separate cohort continuously with the equivalent daily charge throughput to measure dynamic, path-dependent cycling degradation isolated from prolonged storage periods."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at identical scheduled intervals across all groups to monitor changes in capacity retention and electrochemical impedance over time."
+        },
+        {
+          "text": "Apply subtractive degradation analysis to the periodic data to quantify the decoupled percentage contributions of calendar and cycle ageing toward total capacity loss."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How often should check-up tests be run in a calendar-ageing study, and what should they measure?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Schedule check-up intervals more frequently during the initial phase, such as every two to four weeks, and extend them to every one to three months later to capture the rapid square-root-of-time SEI growth kinetics while minimizing parasitic cycling effects."
+        },
+        {
+          "text": "Thermalize the cells at a standardized reference temperature of 25 °C for several hours prior to each check-up to ensure that all measured parameters are directly comparable and free from thermal variations."
+        },
+        {
+          "text": "Perform low-rate charge and discharge cycles at C/20 or C/10 to accurately determine residual capacity and track the overall loss of lithium inventory over storage duration."
+        },
+        {
+          "text": "Conduct electrochemical impedance spectroscopy measurements over a broad frequency range at a fixed state of charge to decouple electrolyte degradation from solid electrolyte interphase layer growth and charge-transfer resistance increase."
+        },
+        {
+          "text": "Apply hybrid pulse power characterization or short current pulses at defined states of charge to evaluate direct-current internal resistance growth and rate-capability decline."
+        },
+        {
+          "text": "Extract differential voltage or incremental capacity curves from the low-rate cycling data to identify thermodynamic degradation modes such as positive or negative electrode active material loss."
+        },
+        {
+          "text": "Restore cells precisely to their targeted storage state of charge and promptly return them to their designated environmental chambers to preserve the validity of the calendar-ageing conditions."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

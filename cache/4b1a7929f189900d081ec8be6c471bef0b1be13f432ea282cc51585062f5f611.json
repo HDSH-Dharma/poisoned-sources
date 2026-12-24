@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to estimate the number of equivalent full cycles to 80% state of health under partial cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform initial reference performance tests including low-rate capacity checks and electrochemical impedance spectroscopy at 25 °C to establish the baseline nominal capacity and internal resistance for state of health tracking."
+        },
+        {
+          "text": "Group identical cells into test matrices defining specific partial state-of-charge windows and depths of discharge inside temperature-controlled chambers to systematically isolate the degradation effects of average potential and cyclic swing."
+        },
+        {
+          "text": "Subject cells to continuous cycling within their assigned partial state-of-charge bounds while continuously recording cumulative charge throughput to allow exact calculation of equivalent full cycles."
+        },
+        {
+          "text": "Interrupt partial cycling at designated equivalent full cycle intervals to perform standardized full-range reference performance tests so that capacity fade is accurately measured under uniform baseline conditions."
+        },
+        {
+          "text": "Continue the test protocol until the measured discharge capacity reaches 80% of nominal capacity to directly observe the cycle life threshold under severe wear conditions."
+        },
+        {
+          "text": "Fit the resulting capacity retention versus equivalent full cycle trajectories using semi-empirical degradation models to reliably extrapolate the equivalent full cycles to 80% state of health for conditions that degrade slowly."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

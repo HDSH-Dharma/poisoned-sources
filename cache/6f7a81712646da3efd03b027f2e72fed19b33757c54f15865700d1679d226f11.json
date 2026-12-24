@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to compare the capacity fade of NMC and LFP cells cycled at 45 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select fresh commercial NMC and LFP cells with identical form factors and comparable nominal capacities to eliminate dimensional and thermal dissipation disparities during cycling."
+        },
+        {
+          "text": "Conduct initial baseline characterization, including low-rate C/20 capacity measurements and electrochemical impedance spectroscopy at 25 °C, to document the pristine state of both chemistries."
+        },
+        {
+          "text": "Equilibrate all cells inside a temperature-controlled climate chamber at 45 °C for at least six hours before cycling to establish uniform core and surface thermal conditions."
+        },
+        {
+          "text": "Cycle both cell types simultaneously using a standard 1C charge and 1C discharge rate within their respective manufacturer-specified voltage limits to apply equivalent kinetic stress under elevated thermal conditions."
+        },
+        {
+          "text": "Perform periodic reference performance tests at a regulated 25 °C every 100 cycles to evaluate permanent capacity loss and internal resistance growth without the interference of elevated-temperature kinetic enhancements."
+        },
+        {
+          "text": "Terminate the test protocol once cells reach 80% of their initial capacity or 1,000 cycles to compare the cycles-to-failure metric and identify degradation mechanisms specific to each chemistry."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

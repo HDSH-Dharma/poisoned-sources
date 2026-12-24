@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: What test matrix would show how mean state of charge and depth of discharge interact in cycle ageing?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select a full factorial design of experiments matrix combining at least three mean state-of-charge levels with at least three depth-of-discharge levels to systematically isolate both individual stress factors and their mutual interaction effects."
+        },
+        {
+          "text": "Constrain the selected test pairs within the allowable zero-to-one-hundred percent operating window to ensure that boundary effects such as extreme overcharge or overdischarge do not confound the interaction data."
+        },
+        {
+          "text": "Maintain a strictly controlled ambient temperature and constant symmetric charge-discharge C-rates across all channels so that kinetic and thermal side effects do not mask the degradation induced by the cycling window."
+        },
+        {
+          "text": "Conduct baseline diagnostic tests, including low C-rate capacity measurements and electrochemical impedance spectroscopy, prior to cycling to establish equivalent initial conditions and normalize cell-to-cell variations."
+        },
+        {
+          "text": "Pause cycling at predefined equivalent full-cycle intervals to perform standardized reference performance tests under identical conditions, enabling accurate tracking of capacity fade and resistance growth trajectories over time."
+        },
+        {
+          "text": "Analyze the accumulated degradation metrics using two-way analysis of variance and response surface modeling to quantify the statistical significance and functional form of the coupling between mean state of charge and depth of discharge."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

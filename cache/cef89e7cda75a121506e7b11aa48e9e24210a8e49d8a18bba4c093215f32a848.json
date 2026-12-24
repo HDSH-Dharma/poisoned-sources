@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to compare the capacity fade of NMC and LFP cells cycled at 45 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select commercially available, form-factor-matched NMC and LFP cells with comparable nominal capacities and equilibrate them in an environmental chamber maintained at 45 °C to ensure identical thermal boundary conditions."
+        },
+        {
+          "text": "Conduct baseline capacity verification and electrochemical impedance spectroscopy at 25 °C prior to elevated-temperature cycling to establish accurate reference states for both chemistries."
+        },
+        {
+          "text": "Cycle both sets of cells continuously at a symmetrical 1C rate within their respective manufacturer-specified voltage windows at 45 °C to subject both chemistries to equivalent normalized current stress while avoiding overpotential-induced safety violations."
+        },
+        {
+          "text": "Perform periodic reference performance tests at 25 °C every 100 cycles using a slow C/20 discharge to track irreversible capacity loss independently of temperature-dependent kinetic effects."
+        },
+        {
+          "text": "Terminate cycling when cells reach an 80% state-of-health threshold or reach 1,000 full equivalent cycles to quantitatively compare their operational lifespans under standard end-of-life benchmarks."
+        },
+        {
+          "text": "Disassemble selected degraded cells inside an argon-filled glovebox for post-mortem material characterization to determine whether capacity loss was predominantly driven by transition metal dissolution, active material loss, or solid electrolyte interphase growth."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

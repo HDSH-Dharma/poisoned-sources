@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how depth of discharge affects the cycle life of NMC/graphite cells.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select identical commercial NMC/graphite cells from the same production batch and conduct baseline capacity and impedance testing to establish initial cell uniformity before degradation begins."
+        },
+        {
+          "text": "Place all cells in temperature-controlled environmental chambers maintained at 25 °C to eliminate ambient temperature variations as a confounding factor during cycling."
+        },
+        {
+          "text": "Divide the cells into test groups cycled at varied depths of discharge, such as 20%, 40%, 60%, 80%, and 100% centered around a 50% state of charge, to isolate the specific impact of depth of discharge on aging."
+        },
+        {
+          "text": "Subject each group to continuous charge-discharge cycling at a fixed 1C current rate to ensure that kinetic overpotentials and C-rate effects remain consistent across all conditions."
+        },
+        {
+          "text": "Perform periodic reference performance tests every 50 to 100 equivalent full cycles using low C-rate capacity checks and electrochemical impedance spectroscopy to accurately monitor capacity loss and resistance growth over time."
+        },
+        {
+          "text": "Continue cycling until each cell reaches an end-of-life threshold of 80% retained nominal capacity to quantify total cycle count and cumulative energy throughput under each condition."
+        },
+        {
+          "text": "Carry out post-mortem analytical characterization on harvested electrodes from degraded cells to correlate the depth-of-discharge aging trends with specific physical and chemical degradation mechanisms."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

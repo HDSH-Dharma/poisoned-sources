@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan an accelerated ageing test at elevated temperature whose results can still be used to predict ageing at 25 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select multiple moderate elevated temperatures, such as 35 °C, 45 °C, and 55 °C, in order to accurately determine degradation rate constants and establish a valid Arrhenius relationship."
+        },
+        {
+          "text": "Cap the maximum test temperature at 55 °C to prevent the activation of atypical degradation pathways, such as cathode phase transitions or binder dissolution, that do not occur at 25 °C."
+        },
+        {
+          "text": "Include an unaccelerated control cohort maintained at 25 °C to serve as an empirical benchmark for validating the extrapolated lifetime predictions."
+        },
+        {
+          "text": "Standardize charge-discharge cycling protocols and state-of-charge limits across all temperature chambers so that temperature remains the sole accelerating stress variable."
+        },
+        {
+          "text": "Perform periodic reference performance tests at a uniform temperature of 25 °C across all groups to eliminate reversible thermal effects on capacity and internal resistance measurements."
+        },
+        {
+          "text": "Extract the apparent activation energy by fitting the measured degradation rates to the Arrhenius equation to reliably project capacity fade and resistance growth down to 25 °C."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

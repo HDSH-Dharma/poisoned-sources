@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to estimate the number of equivalent full cycles to 80% state of health under partial cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Conduct baseline capacity, hybrid pulse power characterization, and electrochemical impedance spectroscopy tests at 25 °C to establish initial reference state-of-health metrics before partial cycling begins."
+        },
+        {
+          "text": "Subject replicate cells to continuous partial cycling within designated state-of-charge windows such as 20% to 60% and 40% to 80% under tight temperature control to isolate the impact of average state-of-charge and depth-of-discharge on degradation."
+        },
+        {
+          "text": "Continuously log cumulative ampere-hour throughput during cycling to accurately calculate equivalent full cycles by dividing total throughput by twice the nominal rated capacity."
+        },
+        {
+          "text": "Interrupt partial cycling at regular equivalent-full-cycle intervals to conduct standardized full-range reference performance tests to evaluate genuine capacity retention and impedance growth."
+        },
+        {
+          "text": "Continue the partial cycling and periodic reference measurement sequence until cell capacity falls to the 80% state-of-health threshold to directly determine the cycle lifetime."
+        },
+        {
+          "text": "Fit capacity fade trajectories against accumulated equivalent full cycles using empirical power-law or physics-informed models to extrapolate the 80% state-of-health arrival point if testing time is constrained."
+        },
+        {
+          "text": "Analyze differential voltage and incremental capacity curves from reference performance tests to identify the dominant degradation modes causing capacity loss under each partial cycling condition."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

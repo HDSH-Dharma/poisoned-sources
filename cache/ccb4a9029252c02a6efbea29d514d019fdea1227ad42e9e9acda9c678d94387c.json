@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a storage test that separates the effects of temperature and state of charge on calendar ageing.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Conduct initial reference performance tests at a standardized ambient temperature of 25 °C to establish homogeneous baseline capacity and impedance values across all experimental cells."
+        },
+        {
+          "text": "Establish a full-factorial test matrix combining at least three distinct temperatures and four state-of-charge levels to systematically isolate thermal activation from potential-dependent degradation mechanisms."
+        },
+        {
+          "text": "Condition each cell to its designated state of charge using a standardized constant-current constant-voltage protocol at the baseline temperature to ensure uniform initial electrochemical potentials."
+        },
+        {
+          "text": "Store the conditioned cells in temperature-controlled environmental chambers under open-circuit conditions to eliminate cycling effects and preserve purely calendar-driven ageing."
+        },
+        {
+          "text": "Perform periodic intermediate reference performance tests at the reference temperature following adequate thermal equilibration to ensure that longitudinal ageing measurements are not confounded by temperature variations."
+        },
+        {
+          "text": "Reset the state of charge of each cell to its prescribed target value after each intermediate characterization to compensate for self-discharge and preserve target storage stresses throughout the test duration."
+        },
+        {
+          "text": "Apply two-way analysis of variance and Arrhenius-based kinetic modeling to the resulting capacity loss and resistance growth rates to decouple the independent effects and statistical interactions of temperature and state of charge."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

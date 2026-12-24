@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how ambient temperature between 10 °C and 45 °C affects the capacity fade of NMC/graphite cells during cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Group identical, fresh commercial NMC/graphite cells into cohorts of at least three per condition and assign them to environmental chambers maintained at 10 °C, 25 °C, 35 °C, and 45 °C to systematically evaluate the impact of thermal stress across statistically meaningful batches."
+        },
+        {
+          "text": "Perform initial baseline capacity and electrochemical impedance spectroscopy measurements at a standard reference temperature of 25 °C to ensure cell-to-cell uniformity and record initial health metrics prior to aging."
+        },
+        {
+          "text": "Soak each cell group inside its assigned climate chamber for at least six hours before cycling to guarantee thermal equilibrium between the cell core and the ambient environment."
+        },
+        {
+          "text": "Cycle all cells under a standardized constant-current constant-voltage charge and constant-current discharge profile at 1C between 2.8 V and 4.2 V to induce cyclic aging under controlled electrical parameters."
+        },
+        {
+          "text": "Subject all cohorts to periodic reference performance tests at 25 °C every 50 cycles to decouple intrinsic capacity fade from temperature-dependent reversible kinetic overpotentials."
+        },
+        {
+          "text": "Continue cycling until cells reach 80% state of health or 1000 full equivalent cycles to comprehensively map the transition between lithium plating at lower temperatures and accelerated solid-electrolyte interphase growth at higher temperatures."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

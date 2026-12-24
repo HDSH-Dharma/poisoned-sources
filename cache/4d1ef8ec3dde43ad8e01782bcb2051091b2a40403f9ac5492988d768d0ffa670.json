@@ -1,0 +1,53 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan an accelerated ageing test at elevated temperature whose results can still be used to predict ageing at 25 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select multiple elevated testing temperatures, such as 35 °C, 45 °C, and 55 °C, strictly below the thermal breakdown limits of the electrolyte and binder to ensure that degradation kinetics follow the Arrhenius relationship without triggering non-linear failure modes."
+        },
+        {
+          "text": "Include a control group aged directly at 25 °C under identical cycling and state-of-charge conditions to provide an empirical baseline for validating the accelerated extrapolation model."
+        },
+        {
+          "text": "Perform periodic reference performance tests at a standardized temperature of 25 °C for all test groups to decouple temperature-dependent kinetic effects from permanent irreversible capacity loss and impedance rise."
+        },
+        {
+          "text": "Analyze incremental capacity and electrochemical impedance spectra at each characterization interval to confirm that the underlying degradation mechanisms, such as solid electrolyte interphase growth and loss of lithium inventory, remain consistent across all temperatures."
+        },
+        {
+          "text": "Fit the extracted degradation rates across the temperature matrix to an Arrhenius-based kinetic model to compute activation energies and project long-term calendar and cycle life at 25 °C."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

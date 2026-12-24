@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a study that compares cycling in a 20-80% state-of-charge window with full 0-100% cycling.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select identical lithium-ion cells from a single manufacturing lot and conduct initial reference testing to establish baseline capacities and internal resistances across all test units."
+        },
+        {
+          "text": "Divide the cells into two test cohorts cycling between 0-100% state of charge and 20-80% state of charge, respectively, to isolate the specific degradation effects induced by depth-of-discharge and high-voltage exposure."
+        },
+        {
+          "text": "Maintain all test cells within a climate-controlled environmental chamber at a steady 25 °C to eliminate ambient temperature fluctuations as a confounding degradation factor."
+        },
+        {
+          "text": "Apply identical C-rates during cycling and evaluate ageing as a function of cumulative equivalent full cycles or charge throughput to ensure a fair comparison despite differing energy transferred per cycle."
+        },
+        {
+          "text": "Conduct periodic standardized reference performance tests and electrochemical impedance spectroscopy across both groups at fixed throughput intervals to systematically monitor capacity loss and impedance rise."
+        },
+        {
+          "text": "Perform post-mortem physical and chemical analyses on disassembled electrodes once cells reach 80% capacity retention to directly correlate observed capacity fade with structural degradation and solid electrolyte interphase growth."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

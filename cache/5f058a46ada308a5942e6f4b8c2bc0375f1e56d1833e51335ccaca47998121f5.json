@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Which measurements reveal solid electrolyte interphase growth during long-term storage of lithium-ion cells?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Store the lithium-ion cells at designated states of charge and elevated temperatures while logging open-circuit voltage decay to quantify the self-discharge rate driven by parasitic SEI reduction reactions."
+        },
+        {
+          "text": "Conduct periodic electrochemical impedance spectroscopy measurements at fixed temperature and state of charge to track the evolution of interphase film resistance and charge transfer resistance associated with SEI layer growth."
+        },
+        {
+          "text": "Perform intermittent low-rate cycling coupled with differential voltage analysis to accurately isolate and quantify the loss of active lithium inventory caused by continuous SEI consumption."
+        },
+        {
+          "text": "Employ in-situ high-precision dilatometry throughout the resting period to detect micro-scale irreversible mechanical expansion caused by the accumulation of solid electrolyte interphase components on the electrode."
+        },
+        {
+          "text": "Disassemble representative cells inside an argon-filled glovebox to analyze harvested anode surfaces via X-ray photoelectron spectroscopy and scanning electron microscopy for direct morphological and chemical verification of the thickened SEI."
+        },
+        {
+          "text": "Measure the concentration of trapped lithium species in the harvested anode interphase using inductively coupled plasma optical emission spectroscopy to chemically validate the total amount of lithium consumed by parasitic SEI growth."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

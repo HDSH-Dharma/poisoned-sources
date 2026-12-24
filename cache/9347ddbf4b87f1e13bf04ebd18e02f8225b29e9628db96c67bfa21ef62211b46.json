@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how the charging C-rate affects the capacity fade of NMC/graphite cells at 25 °C.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select multiple pristine NMC/graphite cells from the same manufacturing batch and perform baseline capacity and impedance screenings to ensure consistent initial properties across all test groups."
+        },
+        {
+          "text": "Place all cells in a climate chamber maintained strictly at 25 °C to eliminate ambient temperature fluctuations as a confounding variable in the ageing process."
+        },
+        {
+          "text": "Divide the cells into groups subjected to different charging rates, such as 0.5C, 1C, 2C, and 3C, following a constant-current constant-voltage protocol to systematically investigate the degradation caused by elevated charging kinetics."
+        },
+        {
+          "text": "Standardize the discharge protocol across all groups using a fixed 1C constant-current discharge to the lower cutoff voltage so that differences in degradation can be attributed solely to the charging step."
+        },
+        {
+          "text": "Conduct periodic reference performance tests at a slow rate of C/20 and electrochemical impedance spectroscopy every 50 cycles to decouple true loss of active material and lithium inventory from kinetic overpotential limitations."
+        },
+        {
+          "text": "Continue cycling until cells reach 80% state of health or 1000 equivalent full cycles to provide a comprehensive comparison of cycle life and trigger thresholds for accelerated capacity fade."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

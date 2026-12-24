@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design a calendar-ageing experiment to measure how storage state of charge affects capacity fade.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select a set of pristine lithium-ion cells from the same production batch and conduct initial capacity and resistance screening to ensure uniform baseline conditions across all test specimens."
+        },
+        {
+          "text": "Divide the screened cells into groups stored at multiple distinct state-of-charge levels spanning from zero to one hundred percent with replicates to systematically isolate state of charge as the independent variable."
+        },
+        {
+          "text": "Store all cell groups in open-circuit conditions within a calibrated environmental chamber set to a constant temperature to prevent thermal fluctuations from confounding the calendar degradation results."
+        },
+        {
+          "text": "Perform periodic reference performance tests at predefined intervals using a standardized low C-rate discharge protocol to quantify progressive capacity loss and internal resistance rise over time."
+        },
+        {
+          "text": "Readjust all cells back to their designated storage state-of-charge setpoints after each reference performance test to maintain consistent ageing conditions throughout the multi-month trial."
+        },
+        {
+          "text": "Fit the accumulated capacity fade trajectories to kinetic degradation models across all tested states of charge to mathematically quantify how storage potential accelerates solid electrolyte interphase growth."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

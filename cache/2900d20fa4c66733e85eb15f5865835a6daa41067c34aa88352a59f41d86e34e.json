@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: How should I plan a cycling study that separates solid electrolyte interphase growth from lithium plating as the cause of capacity fade at different temperatures?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Establish a broad cycling temperature matrix spanning from sub-ambient to elevated conditions, such as -10 °C, 10 °C, 25 °C, and 45 °C, to separate kinetic overpotential regimes that favor lithium plating from thermally accelerated regimes that promote solid electrolyte interphase growth."
+        },
+        {
+          "text": "Apply multiple charging C-rates at each temperature condition because lithium plating exhibits a distinct overpotential threshold dependent on current density, whereas solid electrolyte interphase formation scales primarily with calendar time and state-of-charge exposure."
+        },
+        {
+          "text": "Implement extended open-circuit voltage relaxation periods immediately following full charge steps to monitor for characteristic stripping plateaus indicative of reversible metallic lithium re-intercalation."
+        },
+        {
+          "text": "Perform periodic low-rate reference performance tests alongside differential voltage and incremental capacity analysis to track loss of lithium inventory and loss of active material over cycle life without kinetic interference."
+        },
+        {
+          "text": "Execute periodic mild-heating or low-current recovery cycles to quantifiably extract reversible plated lithium and differentiate it from permanently immobilized lithium bound within the solid electrolyte interphase."
+        },
+        {
+          "text": "Perform post-mortem titration gas chromatography and scanning electron microscopy on harvested negative electrodes from each temperature group to directly quantify residual metallic lithium and visualize solid electrolyte interphase layer thickness."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

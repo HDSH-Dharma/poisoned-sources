@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design an experiment to measure how depth of discharge affects the cycle life of NMC/graphite cells.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select a statistically robust cohort of commercial NMC/graphite cells from the same manufacturing batch and perform initial capacity and impedance characterization to ensure baseline sample uniformity prior to cycling."
+        },
+        {
+          "text": "Divide the cells into test groups assigned to distinct depths of discharge, such as 20%, 40%, 60%, 80%, and 100% DoD centered around a fixed median state-of-charge, to isolate the mechanical and electrochemical effects of cycling range from average voltage exposure."
+        },
+        {
+          "text": "Place all test cells within temperature-controlled environmental chambers maintained continuously at 25 °C to eliminate ambient thermal fluctuations as a confounding factor in degradation rates."
+        },
+        {
+          "text": "Cycle the cells using identical constant-current constant-voltage charging and constant-current discharging rates within their designated state-of-charge windows until each group reaches 80% capacity retention to measure comparative cycle life under standardized kinetic conditions."
+        },
+        {
+          "text": "Interrupt cycling protocols at regular equivalent full-cycle intervals to execute reference performance tests including full C/10 discharge capacity and electrochemical impedance spectroscopy to track capacity fade and resistance growth on a common basis."
+        },
+        {
+          "text": "Conduct differential voltage analysis alongside post-mortem material characterization on retired cells to determine whether SEI layer thickening, loss of active lithium, or electrode particle cracking acts as the dominant failure mechanism driven by increased depth of discharge."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

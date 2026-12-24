@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a fast-charging ageing test that compares constant-current constant-voltage charging with a multi-stage charging protocol.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform initial capacity checks, open-circuit voltage measurements, and electrochemical impedance spectroscopy on matched fresh lithium-ion cells to establish pre-ageing baseline characteristics."
+        },
+        {
+          "text": "Divide the tested cells into two groups inside temperature-controlled chambers at 25 °C to isolate the degradation effects of the charging profiles from thermal variability."
+        },
+        {
+          "text": "Cycle the control group using a fast constant-current constant-voltage protocol to establish reference degradation and cycle-life benchmarks."
+        },
+        {
+          "text": "Cycle the experimental group using a multi-stage constant-current protocol with stepped-down current tiers to minimize lithium plating risk at elevated states of charge."
+        },
+        {
+          "text": "Apply an identical standard constant-current discharge profile to both groups to ensure that any observed divergence in ageing rates is solely attributable to the charging phase."
+        },
+        {
+          "text": "Interrupt cycling every 50 cycles to conduct reference performance tests and incremental capacity analysis to track the progression of capacity fade and internal resistance growth over time."
+        },
+        {
+          "text": "Disassemble selected cells in an inert glovebox after reaching 80% state of health to directly inspect and compare electrode degradation and surface lithium deposition between the two protocols."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

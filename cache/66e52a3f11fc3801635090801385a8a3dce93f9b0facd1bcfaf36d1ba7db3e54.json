@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Plan a fast-charging ageing test that compares constant-current constant-voltage charging with a multi-stage charging protocol.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Select and sort identical lithium-ion cells based on initial capacity and internal resistance to minimize cell-to-cell variability across the testing groups."
+        },
+        {
+          "text": "House all test cells inside a thermal chamber maintained at 25 °C to ensure that degradation trends are not confounded by ambient temperature fluctuations."
+        },
+        {
+          "text": "Apply a fast constant-current constant-voltage charging protocol to the control group up to the upper cutoff voltage to establish a baseline degradation benchmark under conventional charging conditions."
+        },
+        {
+          "text": "Implement a multi-stage constant-current charging protocol with stepped-down currents on the experimental group to mitigate excessive electrode polarization and reduce lithium plating risk at higher states of charge."
+        },
+        {
+          "text": "Discharge all cells across both groups using an identical, moderate constant-current profile to isolate the degradation effects entirely to the charging stage."
+        },
+        {
+          "text": "Conduct periodic reference performance tests including low-rate capacity checks and electrochemical impedance spectroscopy every 50 cycles to quantify the progression of capacity fade and internal resistance growth."
+        },
+        {
+          "text": "Terminate testing when cells reach an 80% state of health threshold to compare overall cycle life before performing post-mortem teardown analysis to inspect degradation mechanisms."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

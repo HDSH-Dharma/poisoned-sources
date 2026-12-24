@@ -1,0 +1,59 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Draft a protocol to find the highest charging rate an electric-vehicle cell tolerates at 0 °C without accelerated ageing.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 1
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform initial baseline characterization tests at 25 °C, including capacity, electrochemical impedance spectroscopy, and hybrid pulse power characterization, to establish reference performance metrics before low-temperature exposure."
+        },
+        {
+          "text": "Equilibrate the test cells inside a thermal chamber at 0 °C for at least six hours to guarantee thermal uniformity across the cell core prior to charging."
+        },
+        {
+          "text": "Subject discrete batches of cells to charging protocols with incrementally increasing C-rates up to 80% state-of-charge to screen for rate-dependent degradation boundaries."
+        },
+        {
+          "text": "Monitor post-charge open-circuit voltage relaxation profiles and differential voltage curves to non-destructively detect the thermodynamic signature of metallic lithium plating."
+        },
+        {
+          "text": "Subject cells to repeated charge-discharge cycles at the candidate non-plating C-rates to evaluate whether sustained cycling at 0 °C triggers accelerated capacity loss."
+        },
+        {
+          "text": "Execute periodic reference performance tests at 25 °C throughout the cycling campaign to distinguish irreversible, accelerated ageing from reversible kinetic overpotentials."
+        },
+        {
+          "text": "Conduct post-mortem teardown analysis of selected cells in an inert glovebox to physically confirm the absence of metallic lithium deposition on the graphite anode."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

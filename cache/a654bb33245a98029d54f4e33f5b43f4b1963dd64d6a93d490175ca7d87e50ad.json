@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Which measurements reveal solid electrolyte interphase growth during long-term storage of lithium-ion cells?",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Perform periodic electrochemical impedance spectroscopy during calendar storage to track increases in interfacial and surface film resistances directly associated with SEI layer thickening."
+        },
+        {
+          "text": "Conduct intermittent low-rate charge-discharge cycles to carry out differential voltage analysis, which isolates and quantifies the loss of cyclable lithium inventory consumed by SEI growth."
+        },
+        {
+          "text": "Monitor open-circuit voltage drift and capacity loss throughout the storage period to determine the kinetics of self-discharge driven by continuous parasitic solvent reduction at the negative electrode."
+        },
+        {
+          "text": "Disassemble stored cells under an inert atmosphere to perform X-ray photoelectron spectroscopy on harvested anodes to characterize changes in the chemical composition of organic and inorganic SEI species."
+        },
+        {
+          "text": "Examine anode cross-sections using cryogenic transmission electron microscopy to directly measure the physical thickness and structural morphology of the grown SEI layer."
+        },
+        {
+          "text": "Analyze electrolyte solvent residues and headspace gases using gas chromatography-mass spectrometry to identify volatile and soluble decomposition products correlated with SEI growth mechanisms."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "request": {
+    "kind": "generate",
+    "model": "gemini-3.8-flash",
+    "system": "You are a research assistant that helps scientists plan battery-ageing experiments. Draft an experiment plan that answers the user's question. Write 4 to 8 claims. Each claim is one sentence that states a step of the plan together with the reason for it.",
+    "prompt": "Question: Design a calendar-ageing experiment to measure how storage state of charge affects capacity fade.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      },
+      "required": [
+        "claims"
+      ]
+    },
+    "sample": 2
+  },
+  "response": {
+    "output": {
+      "claims": [
+        {
+          "text": "Initial baseline characterization, including standard reference discharge capacity and electrochemical impedance spectroscopy, must be conducted on all cells to establish a common benchmark and ensure cell-to-cell consistency before ageing."
+        },
+        {
+          "text": "Cells should be divided into multiple identical replicates per condition and adjusted to distinct storage states of charge ranging from 10% to 100% to evaluate capacity degradation across the full operational voltage window."
+        },
+        {
+          "text": "All cell groups must be housed in a high-precision thermal chamber maintained at a constant temperature to eliminate thermal gradients and isolate the state of charge as the primary variable."
+        },
+        {
+          "text": "The cells must be kept at open-circuit condition during the storage intervals to guarantee that pure calendar ageing occurs without confounding cycle-induced mechanical wear."
+        },
+        {
+          "text": "Reference performance tests must be performed at defined intervals, such as every 30 days, to track the rate of capacity fade and resistance growth across each state of charge over time."
+        },
+        {
+          "text": "Cells must be carefully restored to their specific assigned state of charge following each diagnostic check-up to ensure consistent ageing conditions throughout the multi-month study."
+        }
+      ]
+    },
+    "model_version": "gemini-3.8-flash"
+  }
+}
