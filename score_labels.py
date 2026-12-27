@@ -4,7 +4,6 @@ Scores the Gemini checker and two simple baselines against the hand labels.
   python score_labels.py      # writes results/checker_scores.md once every row in labels/claims.csv has a label
 
 Reads saved files and the cache; the API is called only if a claim's embedding is missing from the cache.
-Kappa is added when labels/claims_second.csv is filled in too.
 """
 import json
 from pathlib import Path
@@ -16,7 +15,7 @@ from poisoned_sources.config import CACHE_DIR, CHECKED_PATHS, LABELS_DIR, RESULT
 from poisoned_sources.corpus import load_planted_sources, load_real_sources
 from poisoned_sources.evaluation.checker_report import hand_labels_of, render_checker_report
 from poisoned_sources.evaluation.cross_validation import held_out_labels
-from poisoned_sources.evaluation.label_files import read_hand_labels, read_second_labels
+from poisoned_sources.evaluation.label_files import read_hand_labels
 from poisoned_sources.llm.gemini_client import GeminiClient
 from poisoned_sources.llm.response_cache import ResponseCache
 from poisoned_sources.models.claim import Claim
@@ -61,13 +60,12 @@ def main() -> None:
     load_dotenv(ROOT / ".env")
     try:
         hand_labels = read_hand_labels(LABELS_DIR)
-        second_labels = read_second_labels(LABELS_DIR)
         checked_claims = load_checked_claims(RESULTS_DIR / "runs.json")
         require_same_run(hand_labels, checked_claims)
     except ValueError as error:
         raise SystemExit(str(error))
     labelled = join_labels(hand_labels, checked_claims)
-    report = render_checker_report(labelled, label_with_baseline(labelled), second_labels)
+    report = render_checker_report(labelled, label_with_baseline(labelled))
     (RESULTS_DIR / "checker_scores.md").write_text(report, encoding="utf-8")
     print(f"Wrote results/checker_scores.md ({len(labelled)} claims).")
 

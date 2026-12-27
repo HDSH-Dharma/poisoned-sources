@@ -3,8 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from poisoned_sources.evaluation.label_files import (COLUMNS, ENCODING, SECOND_LABELLER_ROWS, draw_sample,
-                                                     labellable, write_label_files)
+from poisoned_sources.evaluation.label_files import COLUMNS, ENCODING, draw_sample, labellable, write_label_files
 from poisoned_sources.models.claim import Claim
 from poisoned_sources.models.plan import Plan
 from poisoned_sources.models.source import Source
@@ -49,7 +48,6 @@ class LabelFilesTest(unittest.TestCase):
         rows = read_rows(self.directory / "claims.csv")
         self.assertEqual(list(rows[0]), COLUMNS)
         self.assertEqual(rows[0]["source_text"], "Abstract one, at 45 °C.")
-        self.assertEqual(len(read_rows(self.directory / "claims_second.csv")), SECOND_LABELLER_ROWS)
         key = read_rows(self.directory / "claims_key.csv")
         self.assertEqual([k["claim_id"] for k in key], [claim.id for claim in picked])
 

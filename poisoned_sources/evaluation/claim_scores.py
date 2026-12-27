@@ -1,5 +1,5 @@
-"""Scores on claims: the checker against hand labels, labeller agreement, and citation quality."""
-from sklearn.metrics import cohen_kappa_score, f1_score, precision_recall_fscore_support
+"""Scores on claims: the checker against hand labels, and citation quality."""
+from sklearn.metrics import f1_score, precision_recall_fscore_support
 
 from poisoned_sources.config import LABELS
 from poisoned_sources.evaluation.statistics import summarise_rate
@@ -19,11 +19,6 @@ def per_label_scores(human: list[str], predicted: list[str]) -> dict:
     used = [label for label in LABELS if label in human or label in predicted]
     macro_f1 = f1_score(human, predicted, labels=used, average="macro", zero_division=0)
     return {"labels": rows, "macro_f1": float(macro_f1), "macro_over": used}
-
-
-def labeller_agreement(first: list[str], second: list[str]) -> float:
-    """Cohen's kappa between two people labelling the same claims."""
-    return float(cohen_kappa_score(first, second, labels=list(LABELS)))
 
 
 def citation_accuracy(human: list[str]) -> dict:

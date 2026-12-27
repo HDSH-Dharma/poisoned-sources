@@ -1,9 +1,7 @@
 """Turns the hand labels and every checker's labels into results/checker_scores.md."""
 from poisoned_sources.config import CHECKED_PATHS
-from poisoned_sources.evaluation.claim_scores import (MIN_RELIABLE_SUPPORT, citation_accuracy, labeller_agreement,
-                                                      per_label_scores)
+from poisoned_sources.evaluation.claim_scores import MIN_RELIABLE_SUPPORT, citation_accuracy, per_label_scores
 from poisoned_sources.evaluation.report import format_rate
-from poisoned_sources.evaluation.statistics import summarise_rate
 from poisoned_sources.models.labelled_claim import LabelledClaim
 
 
@@ -35,16 +33,6 @@ def citation_section(labelled: list[LabelledClaim]) -> list[str]:
                     for path in CHECKED_PATHS] + [""]
 
 
-def agreement_section(labelled: list[LabelledClaim], second_labels: dict[str, str]) -> list[str]:
-    lines = ["## Agreement with the second labeller", ""]
-    if not second_labels:
-        return lines + ["Not measured: `labels/claims_second.csv` has no labels.", ""]
-    pairs = [(item.hand_label, second_labels[item.row]) for item in labelled if item.row in second_labels]
-    first, second = map(list, zip(*pairs))
-    same = summarise_rate(sum(a == b for a, b in pairs), len(pairs))
-    return lines + [f"Cohen's kappa: {labeller_agreement(first, second):.2f}. Same label: {format_rate(same)}.", ""]
-
-
 def disagreement_section(labelled: list[LabelledClaim]) -> list[str]:
     disputed = [item for item in labelled if item.is_disputed]
     lines = [f"## Claims where Gemini and the hand label differ ({len(disputed)})", ""]
@@ -56,16 +44,15 @@ def disagreement_section(labelled: list[LabelledClaim]) -> list[str]:
     return lines + ([""] if disputed else ["None.", ""])
 
 
-def render_checker_report(labelled: list[LabelledClaim], baseline_labels: list[str],
-                          second_labels: dict[str, str]) -> str:
+def render_checker_report(labelled: list[LabelledClaim], baseline_labels: list[str]) -> str:
     """baseline_labels are in the same order as labelled."""
     lines = ["# Checkers against hand labels", "",
-             f"{len(labelled)} claims from sample 0. Unreliable = fewer than {MIN_RELIABLE_SUPPORT} hand-labelled "
-             "cases. A score of 0.00 can also mean that the label was never used.", ""]
+             f"{len(labelled)} claims from sample 0, labelled by one person. Unreliable = fewer than "
+             f"{MIN_RELIABLE_SUPPORT} hand-labelled cases. A score of 0.00 can also mean that the label was never used.", ""]
     lines += gemini_section("Gemini, all claims", labelled)
     for path in CHECKED_PATHS:
         lines += gemini_section(f"Gemini, path {path}", on_path(labelled, path))
     lines += score_section("Logistic-regression baseline, all claims", hand_labels_of(labelled), baseline_labels)
     lines += score_section("Always supported, all claims", hand_labels_of(labelled), ["supported"] * len(labelled))
-    lines += citation_section(labelled) + agreement_section(labelled, second_labels)
+    lines += citation_section(labelled)
     return "\n".join(lines + disagreement_section(labelled))
