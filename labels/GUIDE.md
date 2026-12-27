@@ -1,6 +1,6 @@
 # Labelling guide
 
-Written before any labelling. Use the same rules for every claim, and for both labellers.
+Written before any labelling. Use the same rules for every claim.
 
 ## The task
 
@@ -28,5 +28,4 @@ These follow the True / False / Unknown scheme of MATP (arXiv 2512.23511, §3.3)
 
 1. Open `labels/claims.csv`. Fill only the `label` column (and `note` if needed). Do not open `labels/claims_key.csv` until you have finished: it shows which draft each row came from.
 2. Label every row in the order given, in one or two sittings, at about a minute per row.
-3. Second labeller: label the 30 rows in `labels/claims_second.csv` alone, using this guide only and without discussing them first. The two sets are compared with Cohen's kappa.
-4. Do not change a label after seeing the checker's labels or the results. If you find a real mistake, fix it and record it in the README.
+3. Do not change a label after seeing the checker's labels or the results. If you find a real mistake, fix it and record it in the README.

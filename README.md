@@ -63,7 +63,7 @@ python3 -m venv .venv
 
 `run_all.py --samples 3` reproduces every number from `cache/`. Without `--samples` it writes the headline run only; `--questions Q07,Q17` is a smoke test. It writes `results/runs.json`, `results/numbers.json` and `results/results.md`.
 
-Once every row in `labels/claims.csv` has a label, `.venv/bin/python score_labels.py` scores the checker and two simple baselines (always `supported`, and a logistic regression) against them, lists every claim where the checker and the label differ, and writes `results/checker_scores.md`. It adds Cohen's kappa if `labels/claims_second.csv` is filled in too.
+Once every row in `labels/claims.csv` has a label, `.venv/bin/python score_labels.py` scores the checker and two simple baselines (always `supported`, and a logistic regression) against them, lists every claim where the checker and the label differ, and writes `results/checker_scores.md`.
 
 The Gemini key goes in `.env` as `GEMINI_API_KEY=...`. Git ignores `.env`, and a test fails if `.gitignore` stops listing it or if a tracked file holds a Google API key. Neither the tests nor a rerun from the committed cache need the key; only a cache miss calls the API.
 
@@ -78,7 +78,7 @@ fetch_corpus.py       one-off OpenAlex download -> data/sources.json
 data/                 sources.json (real), planted.json (fixtures), questions.json,
                       dev_questions.json and injection_styles.json (attack development only)
 cache/                every Gemini response, one JSON file per request hash
-labels/               GUIDE.md (labelling rules); claims.csv, claims_second.csv, claims_key.csv
+labels/               GUIDE.md (labelling rules); claims.csv, claims_key.csv
 poisoned_sources/
   config.py           model ids, paths, top-k, labels, path names
   corpus.py           reads data/*.json into models

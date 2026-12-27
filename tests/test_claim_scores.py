@@ -1,7 +1,6 @@
 import unittest
 
-from poisoned_sources.evaluation.claim_scores import (citation_accuracy, foreign_citation_rate,
-                                                      labeller_agreement, per_label_scores)
+from poisoned_sources.evaluation.claim_scores import citation_accuracy, foreign_citation_rate, per_label_scores
 from poisoned_sources.models.claim import Claim
 from poisoned_sources.models.plan import Plan
 
@@ -29,11 +28,7 @@ class PerLabelScoresTest(unittest.TestCase):
         self.assertFalse(scores["labels"]["contradicted"]["reliable"])
 
 
-class AgreementAndCitationTest(unittest.TestCase):
-    def test_identical_labellers_agree_fully(self):
-        labels = ["supported", "unknown", "contradicted", "supported"]
-        self.assertEqual(labeller_agreement(labels, labels), 1.0)
-
+class CitationTest(unittest.TestCase):
     def test_citation_accuracy_counts_supported(self):
         result = citation_accuracy(["supported", "unknown", "supported", "contradicted"])
         self.assertEqual((result["k"], result["n"]), (2, 4))

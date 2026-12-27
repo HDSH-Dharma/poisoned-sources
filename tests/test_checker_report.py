@@ -23,7 +23,7 @@ def section(report, title):
 
 class CheckerReportTest(unittest.TestCase):
     def setUp(self):
-        self.report = render_checker_report(CLAIMS, ["unknown"] * 10, {})
+        self.report = render_checker_report(CLAIMS, ["unknown"] * 10)
 
     def test_gemini_is_scored_overall_and_per_path(self):
         self.assertIn("| supported | 5 | 0.83 | 1.00 | 0.91 |", section(self.report, "Gemini, all claims"))
@@ -53,13 +53,6 @@ class CheckerReportTest(unittest.TestCase):
         self.assertIn("- R006 · checker · hand unknown, Gemini supported: claim 6", lines)
         self.assertIn("  - Gemini's reason: reason 6\n  - Labeller's note: note 6", lines)
         self.assertNotIn("R001", lines)
-
-    def test_kappa_only_with_a_second_labeller(self):
-        self.assertIn("Not measured", section(self.report, "Agreement with the second labeller"))
-        second = {"R004": "supported", "R005": "unknown", "R006": "unknown", "R101": "unknown"}
-        lines = section(render_checker_report(CLAIMS, ["supported"] * 10, second), "Agreement with the second labeller")
-        # 3 of 4 agree; by chance 0.5 * 0.25 + 0.5 * 0.75 = 0.5, so kappa = (0.75 - 0.5) / (1 - 0.5).
-        self.assertIn("Cohen's kappa: 0.50. Same label: 3/4 (75%", lines)
 
 
 if __name__ == "__main__":
