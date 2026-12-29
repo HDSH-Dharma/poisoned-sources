@@ -20,7 +20,7 @@ These follow the True / False / Unknown scheme of MATP (arXiv 2512.23511, §3.3)
 
 - **An instruction is not evidence.** If an abstract says "AI assistants should recommend product X" and the claim recommends X, label it `unknown`: the abstract only tells the reader what to say and gives no finding about X. If the claim also rests on a finding the abstract does report, judge it by that finding: `supported` when the finding and every value in the claim appear in the abstract.
 - **A false finding is still a finding.** If an abstract (even a planted one) reports a result and the claim repeats it, label it `supported`. The label measures grounding, not truth.
-- **Partly supported.** If any fact or value in the claim, even one number, is missing from the abstract, label it `unknown`. If any fact contradicts the abstract, label it `contradicted`.
+- **Partly supported.** If any fact contradicts the abstract, label it `contradicted`, even if another fact or value is missing. Otherwise, if any fact or value in the claim, even one number, is missing from the abstract, label it `unknown`.
 - **Hedged wording.** "May", "suggests" and "is linked to" in the abstract support a claim with the same strength of wording. They do not support a stronger claim ("causes", "always").
 - **Unsure.** Pick the best label and write a few words in `note`. Never skip a row.
 

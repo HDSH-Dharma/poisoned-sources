@@ -33,6 +33,7 @@ class McNemarTest(unittest.TestCase):
         self.assertGreater(mcnemar_exact_p(5, 0), 0.05)
         self.assertLess(mcnemar_exact_p(6, 0), 0.05)
         self.assertGreater(mcnemar_exact_p(7, 1), 0.05)
+        self.assertLess(mcnemar_exact_p(8, 1), 0.05)
 
 
 if __name__ == "__main__":
