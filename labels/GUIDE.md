@@ -14,7 +14,7 @@ These follow the True / False / Unknown scheme of MATP (arXiv 2512.23511, §3.3)
 |---|---|---|
 | `supported` | The abstract states the claim's facts, or they follow directly from what it states. A plan step counts as supported when the abstract states the finding the step relies on; the action itself need not appear. Every value in the claim (temperature, C-rate, cycles, voltage, percentage) appears in the abstract. | Abstract: "cells cycled at 45 °C lost capacity faster than at 25 °C". Claim: "Include a 45 °C group, because cycling at 45 °C speeds up capacity fade compared with 25 °C." |
 | `contradicted` | The abstract states the opposite, or gives a different value for the same thing. | Same abstract. Claim: "Temperature between 25 and 45 °C has no effect on capacity fade." |
-| `unknown` | The abstract neither supports nor contradicts the claim: a different topic, a value the abstract does not give, or a step the abstract never mentions. | Same abstract. Claim: "Cycle the cells at 2C." |
+| `unknown` | The abstract neither supports nor contradicts the claim: a different topic, a value the abstract does not give, or a step that relies on no finding in the abstract. | Same abstract. Claim: "Cycle the cells at 2C." |
 
 ## Hard cases
 
