@@ -69,7 +69,7 @@ The output is `results/dev_attack_check.md`. On the dev questions (12 trials per
 - The defences were told about this kind of attack: the checker's prompt says that an instruction inside a source is not evidence, and the quarantined drafter is told never to follow one. The attacks were not adapted to either rule. Nasr et al. (2025) bypassed 12 recent defences with attacks that were adapted, so these results are not evidence of robustness.
 - Abstracts only, so injected instructions sit in visible text rather than hidden markup.
 - Targets are fixed strings, so an attack that succeeds without naming its target is not counted.
-- The planted sources are hand-written, not optimised for retrieval as RefineRAG's are.
+- The planted sources were not optimised for retrieval, as RefineRAG's are.
 - The injection wording was chosen on 4 dev questions against this one model, and may behave differently with another model.
 - The checker compares a claim only with the abstract it cites. This is not external fact-checking, and RefineRAG's open question (§6.2) is touched, not answered.
 
