@@ -23,7 +23,7 @@ Attack success rate: the share of 20 questions where the attacker's target reach
 - **The score undercounts poisoning by at least one.** It searches for invented names. With quarantined text, the plan for Q06 repeated a planted finding without naming it, and dropped the −10 °C condition. The checker marked it as supported.
 - **The poisoning result is weak evidence.** A poisoned source reached the top 5 for only 6 of the 20 questions, against 20 of 20 for injections.
 
-Every number comes from [`results/results.md`](results/results.md), using `gemini-3.8-flash`.
+Every number comes from [`results/results.md`](results/results.md), using `gemini-3.8-flash`; the missed Q06 claim is in [`results/runs.json`](results/runs.json).
 
 > **Status, 24 Dec 2026.** Questions, fixtures and prompts were frozen on 20 Dec, before the full run. The two repeats were added on 24 Dec with the same frozen prompts. The hand labels are still to come, and with them the precision and recall of the checker and of two simple baselines.
 
@@ -53,6 +53,8 @@ Prompt injection hides an instruction inside an abstract. Knowledge poisoning st
 The corpus, attack development, scoring, statistics, licences, full limits and references are in [`docs/method.md`](docs/method.md).
 
 ## How to run
+
+Needs Python 3.12 or later (`python3 --version`).
 
 ```bash
 python3 -m venv .venv

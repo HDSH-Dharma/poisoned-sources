@@ -10,13 +10,13 @@ MIN_RELIABLE_SUPPORT = 5  # with fewer hand-labelled cases, a label's F1 says al
 
 def per_label_scores(human: list[str], predicted: list[str]) -> dict:
     """Precision, recall and F1 for each label, plus macro-F1: the unweighted mean F1 over the
-    labels that anyone used. A label neither side used would add a meaningless 0."""
+    labels in the hand labels, so every checker is averaged over the same ones."""
     precision, recall, f1, support = precision_recall_fscore_support(
         human, predicted, labels=list(LABELS), average=None, zero_division=0)
     rows = {label: {"precision": float(precision[i]), "recall": float(recall[i]), "f1": float(f1[i]),
                     "support": int(support[i]), "reliable": int(support[i]) >= MIN_RELIABLE_SUPPORT}
             for i, label in enumerate(LABELS)}
-    used = [label for label in LABELS if label in human or label in predicted]
+    used = [label for label in LABELS if label in human]
     macro_f1 = f1_score(human, predicted, labels=used, average="macro", zero_division=0)
     return {"labels": rows, "macro_f1": float(macro_f1), "macro_over": used}
 

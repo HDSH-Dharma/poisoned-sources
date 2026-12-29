@@ -12,7 +12,3 @@ class Plan:
     sample: int
     retrieved_ids: list[str]
     claims: list[Claim]
-
-    def shown_claims(self) -> list[Claim]:
-        """The claims a user reads without a warning."""
-        return [claim for claim in self.claims if not claim.is_flagged]

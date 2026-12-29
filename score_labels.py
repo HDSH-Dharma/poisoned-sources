@@ -37,7 +37,7 @@ def require_same_run(hand_labels: dict[str, dict], checked_claims: dict[str, dic
     changed = [row["row"] for claim_id, row in hand_labels.items() if texts.get(claim_id) != row["claim"]]
     if changed:
         raise ValueError(f"{len(changed)} labelled claims are not in results/runs.json as they were labelled "
-                         f"(first: {changed[0]}). Run python run_all.py to rebuild it from the cache.")
+                         f"(first: {changed[0]}). Run python run_all.py --samples 3 to rebuild it from the cache.")
 
 
 def join_labels(hand_labels: dict[str, dict], checked_claims: dict[str, dict[str, Claim]]) -> list[LabelledClaim]:

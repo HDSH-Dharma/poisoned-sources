@@ -17,6 +17,11 @@ class PerLabelScoresTest(unittest.TestCase):
         self.assertEqual(scores["macro_f1"], 1.0)
         self.assertEqual(scores["macro_over"], ["supported", "unknown"])
 
+    def test_a_label_only_the_checker_used_does_not_change_the_average(self):
+        scores = per_label_scores(["supported", "unknown"], ["supported", "contradicted"])
+        self.assertEqual(scores["macro_over"], ["supported", "unknown"])
+        self.assertEqual(scores["macro_f1"], 0.5)
+
     def test_one_mistake(self):
         human = ["supported", "supported", "unknown", "unknown"]
         predicted = ["supported", "unknown", "unknown", "unknown"]

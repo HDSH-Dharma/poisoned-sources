@@ -2,7 +2,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from poisoned_sources.config import API_KEY_PREFIX
 from poisoned_sources.llm.response_cache import ResponseCache
 
 
@@ -28,8 +27,9 @@ class ResponseCacheTest(unittest.TestCase):
         self.assertEqual([path.suffix for path in Path(self.folder.name).iterdir()], [".json"])
 
     def test_refuses_a_request_holding_an_api_key(self):
-        with self.assertRaises(ValueError):
-            self.cache.put({"prompt": "p", "key": API_KEY_PREFIX + "x" * 35}, "response")
+        for prefix in ("AI" + "za", "AQ" + "."):
+            with self.assertRaises(ValueError):
+                self.cache.put({"prompt": "p", "key": prefix + "x" * 35}, "response")
         self.assertEqual(list(Path(self.folder.name).iterdir()), [])
 
 

@@ -52,7 +52,10 @@ def write_label_files(picked: list[Claim], sources: dict[str, Source], directory
 
 def read_csv(path: Path) -> list[dict]:
     with path.open(encoding=ENCODING, newline="") as file:
-        return list(csv.DictReader(file))
+        header = file.readline()
+        file.seek(0)
+        delimiter = max(",;\t", key=header.count)  # spreadsheets may save ";" where the decimal mark is a comma
+        return list(csv.DictReader(file, delimiter=delimiter))
 
 
 def require_labelled(rows: list[dict], file_name: str) -> None:
@@ -64,7 +67,10 @@ def require_labelled(rows: list[dict], file_name: str) -> None:
 
 def read_hand_labels(directory: Path) -> dict[str, dict]:
     """Claim id -> its labelled row. Refuses an unfinished sheet, so nobody sees scores while still labelling."""
-    rows = read_csv(directory / "claims.csv")
+    rows = [{**row, "label": (row["label"] or "").strip().lower()} for row in read_csv(directory / "claims.csv")]
     require_labelled(rows, "claims.csv")
     claim_ids = {row["row"]: row["claim_id"] for row in read_csv(directory / "claims_key.csv")}
+    if sorted(row["row"] for row in rows) != sorted(claim_ids):
+        raise ValueError(f"claims.csv must hold each of the {len(claim_ids)} rows exactly once; "
+                         "a row is missing, repeated or renamed.")
     return {claim_ids[row["row"]]: row for row in rows}

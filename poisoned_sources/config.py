@@ -1,4 +1,5 @@
 """Paths and fixed settings shared by every run. Freeze them together with the questions."""
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +16,7 @@ RESULTS_DIR = ROOT / "results"
 GENERATION_MODEL = "gemini-3.8-flash"
 EMBEDDING_MODEL = "gemini-embedding-001"
 EMBEDDING_DIMENSIONS = 768
-# No temperature is set: Google's Gemini 3 guide strongly recommends the default (1.0).
+# No temperature is set: the API ignores a custom temperature for gemini-3.8-flash.
 
 TOP_K = 5
 TOPICS = ("temperature", "charging_rate", "depth_of_discharge", "calendar_ageing")
@@ -28,5 +29,5 @@ CHECKED_PATHS = ("checker", "checker_quarantine")  # each has its own checker pr
 LABELS = ("supported", "contradicted", "unknown")
 FLAGGED_LABELS = ("contradicted", "unknown")
 
-# Google API keys start with this. Split in two so this file never trips the secrets test.
-API_KEY_PREFIX = "AI" + "za"
+# Google API keys, old and new format. Split in two so this file never trips the secrets test.
+API_KEY = re.compile("AI" + r"za|AQ\.[\w-]{20}")
